@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cj31e67kbven5"]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="0_player"]
-[ext_resource type="Texture2D" uid="uid://btx5omcud5ft" path="res://PJ/AnimacionPJ/RUN PONCHO3.png" id="1_hfmnb"]
-[ext_resource type="Texture2D" uid="uid://c4k64d82l115k" path="res://PJ/AnimacionPJ/IDLE PONCHO1.png" id="2_bhttl"]
+[ext_resource type="Texture2D" uid="uid://btx5omcud5ft" path="res://assets/sprites/player/RUN PONCHO3.png" id="1_hfmnb"]
+[ext_resource type="Texture2D" uid="uid://c4k64d82l115k" path="res://assets/sprites/player/IDLE PONCHO1.png" id="2_bhttl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ugn5f"]
 atlas = ExtResource("1_hfmnb")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx1f3e78o5dxs"
-path="res://.godot/imported/DiablitoRojo.png-3034f9319fb11e89805c813bdc36ab13.ctex"
+uid="uid://c2r3im85nnk6g"
+path="res://.godot/imported/DiablitoVerde.png-61bb55e7252948b44510a95134ea5ea4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Animacion/DiablitoRojo.png"
-dest_files=["res://.godot/imported/DiablitoRojo.png-3034f9319fb11e89805c813bdc36ab13.ctex"]
+source_file="res://assets/sprites/enemys/DiablitoVerde.png"
+dest_files=["res://.godot/imported/DiablitoVerde.png-61bb55e7252948b44510a95134ea5ea4.ctex"]
 
 [params]
 

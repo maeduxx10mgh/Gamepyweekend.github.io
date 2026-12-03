@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Juego_ejemplo"
-run/main_scene="uid://cj31e67kbven5"
+run/main_scene="res://scenes/demo_room_poncho.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

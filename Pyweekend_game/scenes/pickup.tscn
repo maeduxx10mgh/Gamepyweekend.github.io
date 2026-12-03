@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_7cqbe"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="2_gyxxy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4m06l"]
+size = Vector2(44, 44)
+
+[node name="Pickup" type="Node2D" unique_id=1073678428]
+script = ExtResource("1_7cqbe")
+
+[node name="Sprite" type="ColorRect" parent="." unique_id=1926077092]
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+color = Color(0.95, 0.75, 0.2, 1)
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1788209135]
+unique_name_in_owner = true
+script = ExtResource("2_gyxxy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=3360495]
+shape = SubResource("RectangleShape2D_4m06l")
