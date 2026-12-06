@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dbinsw8wo4ssx"]
+
+[ext_resource type="PackedScene" uid="uid://cemuh6j016moy" path="res://enemigos.tscn" id="1_hcc7p"]
+[ext_resource type="Texture2D" uid="uid://cfnjfwxqv0eqt" path="res://Animacion/Untitled_5.png" id="2_17mn6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d3n6"]
+atlas = ExtResource("2_17mn6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e61d6"]
+atlas = ExtResource("2_17mn6")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84m5b"]
+atlas = ExtResource("2_17mn6")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qic6s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6d3n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e61d6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84m5b")
+}],
+"loop": 1,
+"name": &"Quieto_down",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kwgqn"]
+radius = 61.03278
+
+[node name="Enemigos" unique_id=1350820628 instance=ExtResource("1_hcc7p")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=472410625]
+sprite_frames = SubResource("SpriteFrames_qic6s")
+animation = &"Quieto_down"
+frame_progress = 0.3036621
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1310317577) index="0" unique_id=1290010551]
+shape = SubResource("CircleShape2D_kwgqn")
