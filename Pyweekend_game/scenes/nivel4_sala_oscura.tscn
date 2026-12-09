@@ -1,0 +1,523 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tiles/church_tileset.tres" id="1_3yd86"]
+[ext_resource type="Script" path="res://scripts/dark_room.gd" id="2_slxsp"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia1.png" id="3_lsog1"]
+[ext_resource type="Script" path="res://scripts/hole.gd" id="4_njadi"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia2.png" id="5_c363x"]
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="6_qltmf"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoRojo.tscn" id="7_mxopi"]
+[ext_resource type="Script" path="res://scripts/ambush_devil.gd" id="8_n5ust"]
+[ext_resource type="Script" path="res://scripts/persistent.gd" id="9_t6smu"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="10_d3vfo"]
+[ext_resource type="Script" path="res://scripts/room_objective.gd" id="11_pob7x"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="12_jlypj"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="13_2ydpe"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="14_jd8aj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owa5b"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1u8c"]
+size = Vector2(24, 16)
+
+[sub_resource type="Gradient" id="Gradient_3qri2"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ip81d"]
+gradient = SubResource("Gradient_3qri2")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_300sc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_00whl"]
+gradient = SubResource("Gradient_300sc")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Nivel4SalaOscura" type="Node2D" unique_id=1968877399]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1967233679]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAUAAAAAAABAAAAAAAVAAAAAAABAAAAAAAWAAAAAAABAAAAAAAXAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAEAAAACAAEAAAABAAEAAAADAAEAAAABAAEAAAAEAAEAAAABAAEAAAAFAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAARAAEAAAABAAEAAAASAAEAAAABAAEAAAATAAEAAAABAAEAAAAUAAEAAAABAAEAAAAVAAEAAAABAAEAAAAWAAEAAAABAAEAAAAXAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAACAAEAAAACAAIAAAACAAEAAAADAAIAAAACAAEAAAAEAAIAAAACAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAACAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAEAAAANAAIAAAACAAEAAAAOAAIAAAACAAEAAAAPAAIAAAACAAEAAAAQAAIAAAACAAEAAAARAAIAAAACAAEAAAASAAIAAAACAAEAAAATAAIAAAACAAEAAAAUAAIAAAACAAEAAAAVAAIAAAACAAEAAAAWAAIAAAACAAEAAAAXAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAEAAAACAAMAAAACAAEAAAADAAMAAAACAAEAAAAEAAMAAAACAAEAAAAFAAMAAAACAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAACAAEAAAASAAMAAAACAAEAAAATAAMAAAACAAEAAAAUAAMAAAACAAEAAAAVAAMAAAACAAEAAAAWAAMAAAACAAEAAAAXAAMAAAABAAAAAAAAAAQAAAABAAAAAAABAAQAAAACAAEAAAACAAQAAAACAAEAAAADAAQAAAACAAEAAAAEAAQAAAACAAEAAAAFAAQAAAACAAEAAAAGAAQAAAACAAEAAAAHAAQAAAACAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAACAAEAAAALAAQAAAACAAEAAAAMAAQAAAACAAEAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAACAAEAAAASAAQAAAACAAEAAAATAAQAAAACAAEAAAAUAAQAAAACAAEAAAAVAAQAAAACAAEAAAAWAAQAAAACAAEAAAAXAAQAAAABAAAAAAAAAAUAAAABAAEAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAACAAEAAAAFAAUAAAACAAEAAAAGAAUAAAACAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAEAAAAKAAUAAAACAAEAAAALAAUAAAACAAEAAAAMAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAACAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAACAAEAAAASAAUAAAACAAEAAAATAAUAAAACAAEAAAAUAAUAAAACAAEAAAAVAAUAAAACAAEAAAAWAAUAAAACAAEAAAAXAAUAAAABAAEAAAAAAAYAAQAAAAIAAAABAAYAAAACAAEAAAACAAYAAAACAAEAAAADAAYAAAACAAEAAAAEAAYAAAACAAEAAAAFAAYAAAACAAEAAAAGAAYAAAACAAEAAAAHAAYAAAACAAEAAAAIAAYAAAACAAEAAAAJAAYAAAACAAEAAAAKAAYAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAANAAYAAAACAAEAAAAOAAYAAAACAAEAAAAPAAYAAAACAAEAAAAQAAYAAAACAAEAAAARAAYAAAACAAEAAAASAAYAAAACAAEAAAATAAYAAAACAAEAAAAUAAYAAAACAAEAAAAVAAYAAAACAAEAAAAWAAYAAAACAAEAAAAXAAYAAQAAAAIAAAAAAAcAAQAAAAIAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAAMAAcAAAACAAEAAAANAAcAAAACAAEAAAAOAAcAAAACAAEAAAAPAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAACAAEAAAASAAcAAAACAAEAAAATAAcAAAACAAEAAAAUAAcAAAACAAEAAAAVAAcAAAACAAEAAAAWAAcAAAACAAEAAAAXAAcAAQAAAAIAAAAAAAgAAAABAAAAAAABAAgAAAACAAEAAAACAAgAAAACAAEAAAADAAgAAAACAAEAAAAEAAgAAAACAAEAAAAFAAgAAAACAAEAAAAGAAgAAAACAAEAAAAHAAgAAAACAAEAAAAIAAgAAAACAAEAAAAJAAgAAAACAAEAAAAKAAgAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAACAAEAAAANAAgAAAACAAEAAAAOAAgAAAACAAEAAAAPAAgAAAACAAEAAAAQAAgAAAACAAEAAAARAAgAAAACAAEAAAASAAgAAAACAAEAAAATAAgAAAACAAEAAAAUAAgAAAACAAEAAAAVAAgAAAACAAEAAAAWAAgAAAACAAEAAAAXAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAACAAEAAAAOAAkAAAACAAEAAAAPAAkAAAACAAEAAAAQAAkAAAACAAEAAAARAAkAAAACAAEAAAASAAkAAAACAAEAAAATAAkAAAACAAEAAAAUAAkAAAACAAEAAAAVAAkAAAACAAEAAAAWAAkAAAACAAEAAAAXAAkAAAABAAAAAAAAAAoAAAABAAAAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAEAAAAFAAoAAAACAAEAAAAGAAoAAAACAAEAAAAHAAoAAAACAAEAAAAIAAoAAAACAAEAAAAJAAoAAAACAAEAAAAKAAoAAAACAAEAAAALAAoAAAACAAEAAAAMAAoAAAACAAEAAAANAAoAAAACAAEAAAAOAAoAAAACAAEAAAAPAAoAAAACAAEAAAAQAAoAAAACAAEAAAARAAoAAAACAAEAAAASAAoAAAACAAEAAAATAAoAAAACAAEAAAAUAAoAAAACAAEAAAAVAAoAAAACAAEAAAAWAAoAAAACAAEAAAAXAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAAEAAsAAAACAAEAAAAFAAsAAAACAAEAAAAGAAsAAAACAAEAAAAHAAsAAAACAAEAAAAIAAsAAAACAAEAAAAJAAsAAAACAAEAAAAKAAsAAAACAAEAAAALAAsAAAACAAEAAAAMAAsAAAACAAEAAAANAAsAAAACAAEAAAAOAAsAAAACAAEAAAAPAAsAAAACAAEAAAAQAAsAAAACAAEAAAARAAsAAAACAAEAAAASAAsAAAACAAEAAAATAAsAAAACAAEAAAAUAAsAAAACAAEAAAAVAAsAAAACAAEAAAAWAAsAAAACAAEAAAAXAAsAAAABAAAAAAAAAAwAAAABAAAAAAABAAwAAAACAAEAAAACAAwAAAACAAEAAAADAAwAAAACAAEAAAAEAAwAAAACAAEAAAAFAAwAAAACAAEAAAAGAAwAAAACAAEAAAAHAAwAAAACAAEAAAAIAAwAAAACAAEAAAAJAAwAAAACAAEAAAAKAAwAAAACAAEAAAALAAwAAAACAAEAAAAMAAwAAAACAAEAAAANAAwAAAACAAEAAAAOAAwAAAACAAEAAAAPAAwAAAACAAEAAAAQAAwAAAACAAEAAAARAAwAAAACAAEAAAASAAwAAAACAAEAAAATAAwAAAACAAEAAAAUAAwAAAACAAEAAAAVAAwAAAACAAEAAAAWAAwAAAACAAEAAAAXAAwAAAABAAAAAAAAAA0AAAABAAAAAAABAA0AAAABAAAAAAACAA0AAAABAAAAAAADAA0AAAABAAAAAAAEAA0AAAABAAAAAAAFAA0AAAABAAAAAAAGAA0AAAABAAAAAAAHAA0AAAABAAAAAAAIAA0AAAABAAAAAAAJAA0AAAABAAAAAAAKAA0AAAABAAAAAAALAA0AAAABAAAAAAAMAA0AAAABAAAAAAANAA0AAAABAAAAAAAOAA0AAAABAAAAAAAPAA0AAAABAAAAAAAQAA0AAAABAAAAAAARAA0AAAABAAAAAAASAA0AAAABAAAAAAATAA0AAAABAAAAAAAUAA0AAAABAAAAAAAVAA0AAAABAAAAAAAWAA0AAAABAAAAAAAXAA0AAAABAAAAAAA=")
+tile_set = ExtResource("1_3yd86")
+
+[node name="Oscuridad" type="CanvasModulate" parent="." unique_id=1399321224]
+script = ExtResource("2_slxsp")
+dark_color = Color(0.1, 0.1, 0.14, 1)
+
+[node name="Vitral1" type="Sprite2D" parent="." unique_id=1404601984]
+position = Vector2(256, 32)
+texture = ExtResource("3_lsog1")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Vitral2" type="Sprite2D" parent="." unique_id=2053691041]
+position = Vector2(512, 32)
+texture = ExtResource("3_lsog1")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Columna1" type="StaticBody2D" parent="." unique_id=348362596]
+position = Vector2(128, 48)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Columna1" unique_id=1121944236]
+texture = ExtResource("3_lsog1")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Columna1" unique_id=601797461]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_owa5b")
+
+[node name="Columna2" type="StaticBody2D" parent="." unique_id=794489099]
+position = Vector2(640, 48)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Columna2" unique_id=405314703]
+texture = ExtResource("3_lsog1")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Columna2" unique_id=1636446158]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_e1u8c")
+
+[node name="InicioSeguro" type="Marker2D" parent="." unique_id=1910716283]
+position = Vector2(64, 224)
+
+[node name="Hueco_6_2" type="Area2D" parent="." unique_id=1290646433 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 80)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_2" unique_id=1522152288]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_6_3" type="Area2D" parent="." unique_id=982984640 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 112)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_3" unique_id=559623864]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_6_4" type="Area2D" parent="." unique_id=1074904563 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 144)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_4" unique_id=1849405789]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_6_9" type="Area2D" parent="." unique_id=284958432 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 304)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_9" unique_id=200226636]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_6_10" type="Area2D" parent="." unique_id=1875606582 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 336)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_10" unique_id=1520005799]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_6_11" type="Area2D" parent="." unique_id=397193457 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 368)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_11" unique_id=737053789]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_6_12" type="Area2D" parent="." unique_id=2015124254 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(208, 400)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_6_12" unique_id=238311394]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_10_5" type="Area2D" parent="." unique_id=182247595 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(336, 176)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_10_5" unique_id=1087998524]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_10_6" type="Area2D" parent="." unique_id=246806165 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(336, 208)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_10_6" unique_id=232468532]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_10_7" type="Area2D" parent="." unique_id=1394151700 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(336, 240)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_10_7" unique_id=1724120775]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_10_8" type="Area2D" parent="." unique_id=2114268861 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(336, 272)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_10_8" unique_id=1260576189]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_2" type="Area2D" parent="." unique_id=270870272 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 80)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_2" unique_id=485109964]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_3" type="Area2D" parent="." unique_id=1837806258 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 112)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_3" unique_id=2141924874]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_4" type="Area2D" parent="." unique_id=29844140 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 144)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_4" unique_id=996253952]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_5" type="Area2D" parent="." unique_id=285416082 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 176)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_5" unique_id=73792541]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_10" type="Area2D" parent="." unique_id=828158008 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 336)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_10" unique_id=585667254]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_11" type="Area2D" parent="." unique_id=57753847 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 368)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_11" unique_id=1108365416]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_14_12" type="Area2D" parent="." unique_id=1655211660 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(464, 400)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_14_12" unique_id=656427083]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_18_6" type="Area2D" parent="." unique_id=533150617 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(592, 208)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_18_6" unique_id=39947103]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_18_7" type="Area2D" parent="." unique_id=1964464336 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(592, 240)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_18_7" unique_id=1049144999]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_18_8" type="Area2D" parent="." unique_id=486527273 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(592, 272)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_18_8" unique_id=159195303]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_18_9" type="Area2D" parent="." unique_id=1644985407 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(592, 304)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_18_9" unique_id=1358332074]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_19_3" type="Area2D" parent="." unique_id=1496971236 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(624, 112)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_19_3" unique_id=701553408]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_3_10" type="Area2D" parent="." unique_id=1709144795 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(112, 336)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_3_10" unique_id=438280286]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Hueco_21_11" type="Area2D" parent="." unique_id=474504193 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(688, 368)
+script = ExtResource("4_njadi")
+size = Vector2(24, 24)
+respawn_point = NodePath("../InicioSeguro")
+
+[node name="Sprite" type="Sprite2D" parent="Hueco_21_11" unique_id=3050334]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Linterna1" type="Node2D" parent="." unique_id=1853468816]
+position = Vector2(80, 80)
+script = ExtResource("6_qltmf")
+size = Vector2(16, 20)
+
+[node name="SpriteOff" type="Sprite2D" parent="Linterna1" unique_id=287944413]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 128, 32, 32)
+
+[node name="SpriteOn" type="Sprite2D" parent="Linterna1" unique_id=2009370679]
+position = Vector2(0, -16)
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 64, 32, 64)
+
+[node name="Linterna2" type="Node2D" parent="." unique_id=1288612264]
+position = Vector2(384, 80)
+script = ExtResource("6_qltmf")
+size = Vector2(16, 20)
+
+[node name="SpriteOff" type="Sprite2D" parent="Linterna2" unique_id=1882356960]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 128, 32, 32)
+
+[node name="SpriteOn" type="Sprite2D" parent="Linterna2" unique_id=3256076]
+position = Vector2(0, -16)
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 64, 32, 64)
+
+[node name="Linterna3" type="Node2D" parent="." unique_id=810343239]
+position = Vector2(384, 400)
+script = ExtResource("6_qltmf")
+size = Vector2(16, 20)
+
+[node name="SpriteOff" type="Sprite2D" parent="Linterna3" unique_id=1421837059]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 128, 32, 32)
+
+[node name="SpriteOn" type="Sprite2D" parent="Linterna3" unique_id=843444104]
+position = Vector2(0, -16)
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 64, 32, 64)
+
+[node name="Linterna4" type="Node2D" parent="." unique_id=2101642506]
+position = Vector2(688, 80)
+script = ExtResource("6_qltmf")
+size = Vector2(16, 20)
+
+[node name="SpriteOff" type="Sprite2D" parent="Linterna4" unique_id=232425371]
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 128, 32, 32)
+
+[node name="SpriteOn" type="Sprite2D" parent="Linterna4" unique_id=1548040036]
+position = Vector2(0, -16)
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(64, 64, 32, 64)
+
+[node name="DiablitoCentro" parent="." unique_id=864953623 instance=ExtResource("7_mxopi")]
+position = Vector2(384, 224)
+script = ExtResource("8_n5ust")
+detection_radius = 48.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Diablito de la oscuridad"
+hits_to_defeat = 4
+player_hp = 6
+heavy_every = 3
+
+[node name="Persistent" type="Node" parent="DiablitoCentro" unique_id=1690081130]
+script = ExtResource("9_t6smu")
+
+[node name="LuzEntrada" type="PointLight2D" parent="." unique_id=631225526]
+position = Vector2(48, 224)
+color = Color(1, 0.8, 0.5, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_ip81d")
+texture_scale = 0.875
+
+[node name="LuzSalida" type="PointLight2D" parent="." unique_id=602012804]
+position = Vector2(720, 224)
+color = Color(1, 0.9, 0.6, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_00whl")
+texture_scale = 0.9375
+
+[node name="PuertaEntrada" type="Node2D" parent="." unique_id=280869470]
+position = Vector2(16, 224)
+script = ExtResource("10_d3vfo")
+target_scene = "res://scenes/sala_central.tscn"
+door_id = "n4_entrada"
+target_door_id = "central_der"
+spawn_offset = Vector2(40, 0)
+prompt_text = "Volver a la sala central"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaEntrada" unique_id=322101346]
+scale = Vector2(1, 2)
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="PuertaSalida" type="Node2D" parent="." unique_id=304080932]
+position = Vector2(752, 224)
+script = ExtResource("10_d3vfo")
+target_scene = "res://scenes/nivel5_pila.tscn"
+door_id = "n4_salida"
+target_door_id = "n5_entrada"
+spawn_offset = Vector2(-40, 0)
+prompt_text = "Entrar a la sala de la pila"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaSalida" unique_id=1089012452]
+scale = Vector2(1, 2)
+texture = ExtResource("5_c363x")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Mision" type="Node" parent="." unique_id=1488682468 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("11_pob7x")
+text = "Ilumina la sala oscura."
+hide_when_item = "agua_bendita"
+hide_when_flag = "res://scenes/nivel4_sala_oscura.tscn::Linterna1"
+hints = Array[String](["En la oscuridad cada paso es una apuesta. Busca luz antes de avanzar.", "Las linternas siguen colgadas donde las dejaron, pegadas a los muros."])
+hint_target = NodePath("../Linterna1")
+
+[node name="Mision2" type="Node" parent="." unique_id=24057608 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("11_pob7x")
+text = "Cruza la sala oscura."
+hide_when_item = "agua_bendita"
+hints = Array[String](["El suelo esconde trampas que solo la luz revela.", "Donde hubo luz desde el principio, está la salida."])
+hint_target = NodePath("../PuertaSalida")
+
+[node name="Mision3" type="Node" parent="." unique_id=1992586897 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("11_pob7x")
+text = "Vuelve a la sala central."
+hide_when_flag = "maldicion_rota"
+hints = Array[String](["La sala central quedó atrás, al otro lado de la oscuridad.", "La luz que encendiste recuerda el camino de vuelta."])
+hint_target = NodePath("../PuertaEntrada")
+
+[node name="Player" parent="." unique_id=1339803167 instance=ExtResource("12_jlypj")]
+position = Vector2(64, 224)
+
+[node name="HUD" parent="." unique_id=867511745 instance=ExtResource("13_2ydpe")]
+
+[node name="CombatManager" parent="." unique_id=167742703 instance=ExtResource("14_jd8aj")]

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cemuh6j016moy"]
 
-[ext_resource type="Texture2D" uid="uid://dx1f3e78o5dxs" path="res://Animacion/DiablitoRojo.png" id="1_oyljy"]
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="enemy_script"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="interactable_script"]
+[ext_resource type="Texture2D" uid="uid://dx1f3e78o5dxs" path="res://assets/sprites/enemys/DiablitoRojo.png" id="1_oyljy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dtls1"]
 atlas = ExtResource("1_oyljy")
@@ -175,18 +177,21 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rvkax"]
 radius = 32.0
 
-[node name="Enemigos" type="CharacterBody2D" unique_id=1350820628]
+[node name="Enemigos" type="StaticBody2D" unique_id=1350820628]
+script = ExtResource("enemy_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=472410625]
 sprite_frames = SubResource("SpriteFrames_cuujm")
-animation = &"Muerte"
-frame = 3
-frame_progress = 1.0
+animation = &"Quieto_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2020278642]
 shape = SubResource("CircleShape2D_kbfh7")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1310317577]
+[node name="Interactable" type="Area2D" parent="." unique_id=1310317577]
+script = ExtResource("interactable_script")
+prompt = "Combatir"
+required_item = "cerbatana"
+locked_message = "Necesitas la cerbatana para enfrentarlo."
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1290010551]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1290010551]
 shape = SubResource("CircleShape2D_rvkax")

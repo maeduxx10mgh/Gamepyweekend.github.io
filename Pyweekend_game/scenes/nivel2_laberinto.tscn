@@ -1,0 +1,393 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tiles/church_tileset.tres" id="1_cr3ta"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia1.png" id="2_xingn"]
+[ext_resource type="Texture2D" path="res://assets/tiles/TilesDFuera.png" id="3_u52l8"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoRojo.tscn" id="4_cwyl0"]
+[ext_resource type="Script" path="res://scripts/ambush_devil.gd" id="5_a3mfw"]
+[ext_resource type="Script" path="res://scripts/persistent.gd" id="6_gsi8l"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoAzul.tscn" id="7_t2f3y"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoVerde.tscn" id="8_qwo7p"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="9_ohxso"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia2.png" id="10_ejm54"]
+[ext_resource type="Script" path="res://scripts/room_objective.gd" id="11_u434h"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="12_3qay3"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="13_bia4c"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="14_iu2l3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfjal"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16p6t"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3i7ue"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61dqj"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glfna"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_geurh"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7pl6"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcxrs"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1w8s"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fonm"]
+size = Vector2(58, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tf3a"]
+size = Vector2(58, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8u15"]
+size = Vector2(58, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghmpc"]
+size = Vector2(28, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxh6n"]
+size = Vector2(56, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibs1q"]
+size = Vector2(28, 24)
+
+[node name="Nivel2Laberinto" type="Node2D" unique_id=1854314237]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=970765305]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAUAAAAAAABAAAAAAAVAAAAAAABAAAAAAAWAAAAAAABAAAAAAAXAAAAAAABAAAAAAAYAAAAAAABAAAAAAAZAAAAAAABAAAAAAAaAAAAAAABAAAAAAAbAAAAAAABAAAAAAAcAAAAAAABAAAAAAAdAAAAAAABAAAAAAAeAAAAAAABAAAAAAAfAAAAAAABAAAAAAAgAAAAAAABAAAAAAAhAAAAAAABAAAAAAAiAAAAAAABAAAAAAAjAAAAAAABAAAAAAAkAAAAAAABAAAAAAAlAAAAAAABAAAAAAAmAAAAAAABAAAAAAAnAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAEAAAACAAEAAAABAAEAAAADAAEAAAABAAEAAAAEAAEAAAABAAEAAAAFAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAARAAEAAAABAAEAAAASAAEAAAABAAEAAAATAAEAAAABAAEAAAAUAAEAAAABAAEAAAAVAAEAAAABAAEAAAAWAAEAAAABAAEAAAAXAAEAAAABAAEAAAAYAAEAAAABAAEAAAAZAAEAAAABAAEAAAAaAAEAAAABAAEAAAAbAAEAAAABAAEAAAAcAAEAAAABAAEAAAAdAAEAAAABAAEAAAAeAAEAAAABAAEAAAAfAAEAAAABAAEAAAAgAAEAAAABAAEAAAAhAAEAAAABAAEAAAAiAAEAAAABAAEAAAAjAAEAAAABAAEAAAAkAAEAAAABAAEAAAAlAAEAAAABAAEAAAAmAAEAAAABAAEAAAAnAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAACAAEAAAACAAIAAAACAAEAAAADAAIAAAACAAEAAAAEAAIAAAACAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAACAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAEAAAANAAIAAAACAAEAAAAOAAIAAAACAAEAAAAPAAIAAAACAAEAAAAQAAIAAAACAAEAAAARAAIAAAACAAEAAAASAAIAAAACAAEAAAATAAIAAAACAAEAAAAUAAIAAAACAAEAAAAVAAIAAAACAAEAAAAWAAIAAAACAAEAAAAXAAIAAAACAAEAAAAYAAIAAAACAAEAAAAZAAIAAAACAAEAAAAaAAIAAAACAAEAAAAbAAIAAAACAAEAAAAcAAIAAAACAAEAAAAdAAIAAAACAAEAAAAeAAIAAAACAAEAAAAfAAIAAAACAAEAAAAgAAIAAAACAAEAAAAhAAIAAAACAAEAAAAiAAIAAAACAAEAAAAjAAIAAAACAAEAAAAkAAIAAAACAAEAAAAlAAIAAAACAAEAAAAmAAIAAAACAAEAAAAnAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAEAAAACAAMAAAACAAEAAAADAAMAAAACAAEAAAAEAAMAAAACAAEAAAAFAAMAAAACAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAACAAEAAAASAAMAAAACAAEAAAATAAMAAAACAAEAAAAUAAMAAAACAAEAAAAVAAMAAAACAAEAAAAWAAMAAAACAAEAAAAXAAMAAAACAAEAAAAYAAMAAAACAAEAAAAZAAMAAAACAAEAAAAaAAMAAAACAAEAAAAbAAMAAAACAAEAAAAcAAMAAAACAAEAAAAdAAMAAAACAAEAAAAeAAMAAAACAAEAAAAfAAMAAAACAAEAAAAgAAMAAAACAAEAAAAhAAMAAAACAAEAAAAiAAMAAAACAAEAAAAjAAMAAAACAAEAAAAkAAMAAAACAAEAAAAlAAMAAAACAAEAAAAmAAMAAAACAAEAAAAnAAMAAAABAAAAAAAAAAQAAAABAAEAAAABAAQAAAACAAEAAAACAAQAAAACAAEAAAADAAQAAAACAAEAAAAEAAQAAAACAAEAAAAFAAQAAAACAAEAAAAGAAQAAAACAAEAAAAHAAQAAAACAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAACAAEAAAALAAQAAAACAAEAAAAMAAQAAAACAAEAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAACAAEAAAASAAQAAAACAAEAAAATAAQAAAACAAEAAAAUAAQAAAACAAEAAAAVAAQAAAACAAEAAAAWAAQAAAACAAEAAAAXAAQAAAACAAEAAAAYAAQAAAACAAEAAAAZAAQAAAACAAEAAAAaAAQAAAACAAEAAAAbAAQAAAACAAEAAAAcAAQAAAACAAEAAAAdAAQAAAACAAEAAAAeAAQAAAACAAEAAAAfAAQAAAACAAEAAAAgAAQAAAACAAEAAAAhAAQAAAACAAEAAAAiAAQAAAACAAEAAAAjAAQAAAACAAEAAAAkAAQAAAACAAEAAAAlAAQAAAACAAEAAAAmAAQAAAACAAEAAAAnAAQAAAABAAEAAAAAAAUAAQAAAAIAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAACAAEAAAAFAAUAAAACAAEAAAAGAAUAAAACAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAEAAAAKAAUAAAACAAEAAAALAAUAAAACAAEAAAAMAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAACAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAACAAEAAAASAAUAAAACAAEAAAATAAUAAAACAAEAAAAUAAUAAAACAAEAAAAVAAUAAAACAAEAAAAWAAUAAAACAAEAAAAXAAUAAAACAAEAAAAYAAUAAAACAAEAAAAZAAUAAAACAAEAAAAaAAUAAAACAAEAAAAbAAUAAAACAAEAAAAcAAUAAAACAAEAAAAdAAUAAAACAAEAAAAeAAUAAAACAAEAAAAfAAUAAAACAAEAAAAgAAUAAAACAAEAAAAhAAUAAAACAAEAAAAiAAUAAAACAAEAAAAjAAUAAAACAAEAAAAkAAUAAAACAAEAAAAlAAUAAAACAAEAAAAmAAUAAAACAAEAAAAnAAUAAQAAAAIAAAAAAAYAAQAAAAIAAAABAAYAAAACAAEAAAACAAYAAAACAAEAAAADAAYAAAACAAEAAAAEAAYAAAACAAEAAAAFAAYAAAACAAEAAAAGAAYAAAACAAEAAAAHAAYAAAACAAEAAAAIAAYAAAACAAEAAAAJAAYAAAACAAEAAAAKAAYAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAANAAYAAAACAAEAAAAOAAYAAAACAAEAAAAPAAYAAAACAAEAAAAQAAYAAAACAAEAAAARAAYAAAACAAEAAAASAAYAAAACAAEAAAATAAYAAAACAAEAAAAUAAYAAAACAAEAAAAVAAYAAAACAAEAAAAWAAYAAAACAAEAAAAXAAYAAAACAAEAAAAYAAYAAAACAAEAAAAZAAYAAAACAAEAAAAaAAYAAAACAAEAAAAbAAYAAAACAAEAAAAcAAYAAAACAAEAAAAdAAYAAAACAAEAAAAeAAYAAAACAAEAAAAfAAYAAAACAAEAAAAgAAYAAAACAAEAAAAhAAYAAAACAAEAAAAiAAYAAAACAAEAAAAjAAYAAAACAAEAAAAkAAYAAAACAAEAAAAlAAYAAAACAAEAAAAmAAYAAAACAAEAAAAnAAYAAQAAAAIAAAAAAAcAAAABAAAAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAAMAAcAAAACAAEAAAANAAcAAAACAAEAAAAOAAcAAAACAAEAAAAPAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAACAAEAAAASAAcAAAACAAEAAAATAAcAAAACAAEAAAAUAAcAAAACAAEAAAAVAAcAAAACAAEAAAAWAAcAAAACAAEAAAAXAAcAAAACAAEAAAAYAAcAAAACAAEAAAAZAAcAAAACAAEAAAAaAAcAAAACAAEAAAAbAAcAAAACAAEAAAAcAAcAAAACAAEAAAAdAAcAAAACAAEAAAAeAAcAAAACAAEAAAAfAAcAAAACAAEAAAAgAAcAAAACAAEAAAAhAAcAAAACAAEAAAAiAAcAAAACAAEAAAAjAAcAAAACAAEAAAAkAAcAAAACAAEAAAAlAAcAAAACAAEAAAAmAAcAAAACAAEAAAAnAAcAAAABAAAAAAAAAAgAAAABAAAAAAABAAgAAAACAAEAAAACAAgAAAACAAEAAAADAAgAAAACAAEAAAAEAAgAAAACAAEAAAAFAAgAAAACAAEAAAAGAAgAAAACAAEAAAAHAAgAAAACAAEAAAAIAAgAAAACAAEAAAAJAAgAAAACAAEAAAAKAAgAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAACAAEAAAANAAgAAAACAAEAAAAOAAgAAAACAAEAAAAPAAgAAAACAAEAAAAQAAgAAAACAAEAAAARAAgAAAACAAEAAAASAAgAAAACAAEAAAATAAgAAAACAAEAAAAUAAgAAAACAAEAAAAVAAgAAAACAAEAAAAWAAgAAAACAAEAAAAXAAgAAAACAAEAAAAYAAgAAAACAAEAAAAZAAgAAAACAAEAAAAaAAgAAAACAAEAAAAbAAgAAAACAAEAAAAcAAgAAAACAAEAAAAdAAgAAAACAAEAAAAeAAgAAAACAAEAAAAfAAgAAAACAAEAAAAgAAgAAAACAAEAAAAhAAgAAAACAAEAAAAiAAgAAAACAAEAAAAjAAgAAAACAAEAAAAkAAgAAAACAAEAAAAlAAgAAAACAAEAAAAmAAgAAAACAAEAAAAnAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAACAAEAAAAOAAkAAAACAAEAAAAPAAkAAAACAAEAAAAQAAkAAAACAAEAAAARAAkAAAACAAEAAAASAAkAAAACAAEAAAATAAkAAAACAAEAAAAUAAkAAAACAAEAAAAVAAkAAAACAAEAAAAWAAkAAAACAAEAAAAXAAkAAAACAAEAAAAYAAkAAAACAAEAAAAZAAkAAAACAAEAAAAaAAkAAAACAAEAAAAbAAkAAAACAAEAAAAcAAkAAAACAAEAAAAdAAkAAAACAAEAAAAeAAkAAAACAAEAAAAfAAkAAAACAAEAAAAgAAkAAAACAAEAAAAhAAkAAAACAAEAAAAiAAkAAAACAAEAAAAjAAkAAAACAAEAAAAkAAkAAAACAAEAAAAlAAkAAAACAAEAAAAmAAkAAAACAAEAAAAnAAkAAAABAAAAAAAAAAoAAAABAAAAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAEAAAAFAAoAAAACAAEAAAAGAAoAAAACAAEAAAAHAAoAAAACAAEAAAAIAAoAAAACAAEAAAAJAAoAAAACAAEAAAAKAAoAAAACAAEAAAALAAoAAAACAAEAAAAMAAoAAAACAAEAAAANAAoAAAACAAEAAAAOAAoAAAACAAEAAAAPAAoAAAACAAEAAAAQAAoAAAACAAEAAAARAAoAAAACAAEAAAASAAoAAAACAAEAAAATAAoAAAACAAEAAAAUAAoAAAACAAEAAAAVAAoAAAACAAEAAAAWAAoAAAACAAEAAAAXAAoAAAACAAEAAAAYAAoAAAACAAEAAAAZAAoAAAACAAEAAAAaAAoAAAACAAEAAAAbAAoAAAACAAEAAAAcAAoAAAACAAEAAAAdAAoAAAACAAEAAAAeAAoAAAACAAEAAAAfAAoAAAACAAEAAAAgAAoAAAACAAEAAAAhAAoAAAACAAEAAAAiAAoAAAACAAEAAAAjAAoAAAACAAEAAAAkAAoAAAACAAEAAAAlAAoAAAACAAEAAAAmAAoAAAACAAEAAAAnAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAABAAAAAAACAAsAAAABAAAAAAADAAsAAAABAAAAAAAEAAsAAAABAAAAAAAFAAsAAAABAAAAAAAGAAsAAAABAAAAAAAHAAsAAAABAAAAAAAIAAsAAAABAAAAAAAJAAsAAAABAAAAAAAKAAsAAAABAAAAAAALAAsAAAABAAAAAAAMAAsAAAABAAAAAAANAAsAAAABAAAAAAAOAAsAAAABAAAAAAAPAAsAAAABAAAAAAAQAAsAAAABAAAAAAARAAsAAAABAAAAAAASAAsAAAABAAAAAAATAAsAAAABAAAAAAAUAAsAAAABAAAAAAAVAAsAAAABAAAAAAAWAAsAAAABAAAAAAAXAAsAAAABAAAAAAAYAAsAAAABAAAAAAAZAAsAAAABAAAAAAAaAAsAAAABAAAAAAAbAAsAAAABAAAAAAAcAAsAAAABAAAAAAAdAAsAAAABAAAAAAAeAAsAAAABAAAAAAAfAAsAAAABAAAAAAAgAAsAAAABAAAAAAAhAAsAAAABAAAAAAAiAAsAAAABAAAAAAAjAAsAAAABAAAAAAAkAAsAAAABAAAAAAAlAAsAAAABAAAAAAAmAAsAAAABAAAAAAAnAAsAAAABAAAAAAA=")
+tile_set = ExtResource("1_cr3ta")
+
+[node name="Vitral1" type="Sprite2D" parent="." unique_id=616116067]
+position = Vector2(256, 32)
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Vitral2" type="Sprite2D" parent="." unique_id=1703610837]
+position = Vector2(832, 32)
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="BarreraA1" type="StaticBody2D" parent="." unique_id=1453213968]
+position = Vector2(976, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraA1" unique_id=1858230579]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(128, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraA1" unique_id=666028823]
+shape = SubResource("RectangleShape2D_kfjal")
+
+[node name="BarreraA2" type="StaticBody2D" parent="." unique_id=766187161]
+position = Vector2(976, 160)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraA2" unique_id=745958935]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(96, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraA2" unique_id=666507299]
+shape = SubResource("RectangleShape2D_16p6t")
+
+[node name="BarreraA3" type="StaticBody2D" parent="." unique_id=274066442]
+position = Vector2(976, 224)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraA3" unique_id=1867450705]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(128, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraA3" unique_id=350109555]
+shape = SubResource("RectangleShape2D_3i7ue")
+
+[node name="BarreraB1" type="StaticBody2D" parent="." unique_id=2130914893]
+position = Vector2(688, 192)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraB1" unique_id=1228241308]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(128, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraB1" unique_id=1982800413]
+shape = SubResource("RectangleShape2D_61dqj")
+
+[node name="BarreraB2" type="StaticBody2D" parent="." unique_id=871443701]
+position = Vector2(688, 256)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraB2" unique_id=1452864345]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(96, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraB2" unique_id=1419442051]
+shape = SubResource("RectangleShape2D_glfna")
+
+[node name="BarreraB3" type="StaticBody2D" parent="." unique_id=441433015]
+position = Vector2(688, 320)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraB3" unique_id=574622793]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(128, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraB3" unique_id=1421080192]
+shape = SubResource("RectangleShape2D_geurh")
+
+[node name="BarreraC1" type="StaticBody2D" parent="." unique_id=954073446]
+position = Vector2(400, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraC1" unique_id=2032960722]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(128, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraC1" unique_id=1485842429]
+shape = SubResource("RectangleShape2D_a7pl6")
+
+[node name="BarreraC2" type="StaticBody2D" parent="." unique_id=1947610701]
+position = Vector2(400, 160)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraC2" unique_id=1085084126]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(96, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraC2" unique_id=38628075]
+shape = SubResource("RectangleShape2D_xcxrs")
+
+[node name="BarreraC3" type="StaticBody2D" parent="." unique_id=1216641370]
+position = Vector2(400, 224)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BarreraC3" unique_id=1670609088]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(128, 32, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BarreraC3" unique_id=1122185555]
+shape = SubResource("RectangleShape2D_m1w8s")
+
+[node name="Mesa1" type="StaticBody2D" parent="." unique_id=1015586456]
+position = Vector2(1120, 240)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Mesa1" unique_id=1856640553]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(2, 96, 62, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mesa1" unique_id=493471156]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_0fonm")
+
+[node name="Mesa2" type="StaticBody2D" parent="." unique_id=403066131]
+position = Vector2(768, 128)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Mesa2" unique_id=288199470]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(2, 96, 62, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mesa2" unique_id=156567528]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_7tf3a")
+
+[node name="Mesa3" type="StaticBody2D" parent="." unique_id=2020319090]
+position = Vector2(512, 272)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Mesa3" unique_id=1932468237]
+texture = ExtResource("2_xingn")
+region_enabled = true
+region_rect = Rect2(2, 96, 62, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mesa3" unique_id=1845427209]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_k8u15")
+
+[node name="Caja1" type="StaticBody2D" parent="." unique_id=357130413]
+position = Vector2(912, 304)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Caja1" unique_id=1860451106]
+texture = ExtResource("3_u52l8")
+region_enabled = true
+region_rect = Rect2(64, 64, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Caja1" unique_id=1476573751]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_ghmpc")
+
+[node name="Caja2" type="StaticBody2D" parent="." unique_id=57127954]
+position = Vector2(608, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Caja2" unique_id=1100696569]
+texture = ExtResource("3_u52l8")
+region_enabled = true
+region_rect = Rect2(32, 96, 64, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Caja2" unique_id=382522065]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_qxh6n")
+
+[node name="Caja3" type="StaticBody2D" parent="." unique_id=1950590949]
+position = Vector2(304, 80)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Caja3" unique_id=841902321]
+texture = ExtResource("3_u52l8")
+region_enabled = true
+region_rect = Rect2(64, 64, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Caja3" unique_id=284042232]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_ibs1q")
+
+[node name="Diablito1" parent="." unique_id=864953623 instance=ExtResource("4_cwyl0")]
+position = Vector2(816, 240)
+script = ExtResource("5_a3mfw")
+detection_radius = 52.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Diablito del pasillo"
+hits_to_defeat = 4
+player_hp = 6
+heavy_every = 3
+
+[node name="Persistent" type="Node" parent="Diablito1" unique_id=368173154]
+script = ExtResource("6_gsi8l")
+
+[node name="Diablito2" parent="." unique_id=1354479543 instance=ExtResource("7_t2f3y")]
+position = Vector2(528, 176)
+script = ExtResource("5_a3mfw")
+detection_radius = 52.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Diablito del pasillo"
+hits_to_defeat = 4
+player_hp = 6
+heavy_every = 3
+catalog_id = "azul"
+
+[node name="Persistent" type="Node" parent="Diablito2" unique_id=512265479]
+script = ExtResource("6_gsi8l")
+
+[node name="Diablito3" parent="." unique_id=1044244924 instance=ExtResource("8_qwo7p")]
+position = Vector2(272, 272)
+script = ExtResource("5_a3mfw")
+detection_radius = 48.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Diablito del pasillo"
+hits_to_defeat = 4
+player_hp = 6
+heavy_every = 3
+catalog_id = "verde"
+
+[node name="Persistent" type="Node" parent="Diablito3" unique_id=1134892591]
+script = ExtResource("6_gsi8l")
+
+[node name="DiablitoGuardian" parent="." unique_id=708555278 instance=ExtResource("4_cwyl0")]
+position = Vector2(176, 208)
+script = ExtResource("5_a3mfw")
+detection_radius = 64.0
+zone_size = Vector2(64, 288)
+alert_message = "¡El diablito guardián no te deja pasar!"
+enemy_name = "Diablito guardián"
+hits_to_defeat = 5
+player_hp = 7
+heavy_every = 3
+
+[node name="Persistent" type="Node" parent="DiablitoGuardian" unique_id=616457914]
+script = ExtResource("6_gsi8l")
+
+[node name="PuertaEntrada" type="Node2D" parent="." unique_id=1806850547]
+position = Vector2(1264, 192)
+script = ExtResource("9_ohxso")
+target_scene = "res://scenes/sala_central.tscn"
+door_id = "n2_entrada"
+target_door_id = "central_izq"
+spawn_offset = Vector2(-40, 0)
+prompt_text = "Volver a la sala central"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaEntrada" unique_id=988967883]
+scale = Vector2(1, 2)
+texture = ExtResource("10_ejm54")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="PuertaSalida" type="Node2D" parent="." unique_id=491197770]
+position = Vector2(16, 192)
+script = ExtResource("9_ohxso")
+target_scene = "res://scenes/nivel3_caliz.tscn"
+door_id = "n2_salida"
+target_door_id = "n3_entrada"
+spawn_offset = Vector2(40, 0)
+prompt_text = "Seguir hacia el cáliz"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaSalida" unique_id=1030239772]
+scale = Vector2(1, 2)
+texture = ExtResource("10_ejm54")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="PuertaAtajo" type="Node2D" parent="." unique_id=1661588786]
+position = Vector2(1120, 48)
+script = ExtResource("9_ohxso")
+target_scene = "res://scenes/nivel3_caliz.tscn"
+door_id = "n2_atajo"
+target_door_id = "n3_atajo"
+spawn_offset = Vector2(0, 64)
+prompt_text = "Atajo a la sala del cáliz"
+shortcut_flag = "atajo_laberinto"
+opens_shortcut = false
+size = Vector2(64, 96)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaAtajo" unique_id=365992796]
+texture = ExtResource("10_ejm54")
+region_enabled = true
+region_rect = Rect2(96, 64, 64, 96)
+
+[node name="Mision" type="Node" parent="." unique_id=1132691847 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("11_u434h")
+text = "Cruza el pasillo de los diablitos."
+hide_when_item = "dardo_fuego"
+hints = Array[String](["Los escombros nunca cierran el paso del todo: siempre queda un resquicio.", "Los diablitos solo vigilan lo que tienen cerca. Quien da un rodeo, pasa sin pelear."])
+hint_target = NodePath("../PuertaSalida")
+
+[node name="Mision2" type="Node" parent="." unique_id=440250181 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("11_u434h")
+text = "Vuelve a la sala central."
+hide_when_item = "agua_bendita"
+hints = Array[String](["El fuego ya es tuyo. La madera de la sala central te espera.", "Por donde entraste, se vuelve."])
+hint_target = NodePath("../PuertaEntrada")
+
+[node name="Player" parent="." unique_id=1339803167 instance=ExtResource("12_3qay3")]
+position = Vector2(1200, 192)
+
+[node name="HUD" parent="." unique_id=867511745 instance=ExtResource("13_bia4c")]
+
+[node name="CombatManager" parent="." unique_id=167742703 instance=ExtResource("14_iu2l3")]

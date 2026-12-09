@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/demo_room.gd" id="1_m4okr"]
+[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="2_0pcd1"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoRojo.tscn" id="4_g8370"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoAzul.tscn" id="4_azul"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoVerde.tscn" id="4_verde"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="6_n256s"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="7_pjfik"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="9_qrt8e"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="11_qwgal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c614x"]
+size = Vector2(672, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sn7su"]
+size = Vector2(672, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwv7o"]
+size = Vector2(16, 376)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51peo"]
+size = Vector2(16, 376)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7m68"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1w8hk"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cm0px"]
+size = Vector2(16, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7a8xl"]
+size = Vector2(56, 112)
+
+[node name="DemoRoom" type="Node2D" unique_id=988372361]
+script = ExtResource("1_m4okr")
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1400369984]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.18, 0.15, 0.13, 1)
+
+[node name="WallTop" type="StaticBody2D" parent="." unique_id=1680950009]
+position = Vector2(320, -8)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop" unique_id=679519761]
+shape = SubResource("RectangleShape2D_c614x")
+
+[node name="Visual" type="ColorRect" parent="WallTop" unique_id=531368591]
+offset_left = -336.0
+offset_top = -8.0
+offset_right = 336.0
+offset_bottom = 8.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="." unique_id=1863458437]
+position = Vector2(320, 368)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=1833735797]
+shape = SubResource("RectangleShape2D_sn7su")
+
+[node name="Visual" type="ColorRect" parent="WallBottom" unique_id=1802787171]
+offset_left = -336.0
+offset_top = -8.0
+offset_right = 336.0
+offset_bottom = 8.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="." unique_id=1783235707]
+position = Vector2(-8, 180)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft" unique_id=2087871825]
+shape = SubResource("RectangleShape2D_nwv7o")
+
+[node name="Visual" type="ColorRect" parent="WallLeft" unique_id=2127546214]
+offset_left = -8.0
+offset_top = -188.0
+offset_right = 8.0
+offset_bottom = 188.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="." unique_id=912400311]
+position = Vector2(648, 180)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight" unique_id=835165771]
+shape = SubResource("RectangleShape2D_51peo")
+
+[node name="Visual" type="ColorRect" parent="WallRight" unique_id=500332838]
+offset_left = -8.0
+offset_top = -188.0
+offset_right = 8.0
+offset_bottom = 188.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="Table" type="StaticBody2D" parent="." unique_id=165991866]
+position = Vector2(160, 80)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table" unique_id=2122812857]
+shape = SubResource("RectangleShape2D_d7m68")
+
+[node name="Visual" type="ColorRect" parent="Table" unique_id=1573450647]
+offset_left = -32.0
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+color = Color(0.45, 0.3, 0.15, 1)
+
+[node name="PickupCerbatana" type="Node2D" parent="." unique_id=1073678428 instance=ExtResource("2_0pcd1")]
+position = Vector2(160, 78)
+
+[node name="Chalice" type="StaticBody2D" parent="." unique_id=1167704680]
+position = Vector2(320, 60)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chalice" unique_id=16492947]
+shape = SubResource("RectangleShape2D_1w8hk")
+
+[node name="Visual" type="ColorRect" parent="Chalice" unique_id=484033227]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(0.95, 0.5, 0.1, 1)
+
+[node name="PickupFuego" type="Node2D" parent="Chalice" unique_id=1126506664 instance=ExtResource("2_0pcd1")]
+item_id = "dardo_fuego"
+prompt = "Tomar fuego del cáliz"
+remove_on_pickup = false
+
+[node name="Devil" parent="." instance=ExtResource("4_g8370")]
+position = Vector2(500, 100)
+
+[node name="DiablitoVerde" parent="." instance=ExtResource("4_verde")]
+position = Vector2(70, 250)
+
+[node name="DiablitoAzul" parent="." instance=ExtResource("4_azul")]
+position = Vector2(590, 300)
+
+[node name="WoodBarrier" type="StaticBody2D" parent="." unique_id=162909678]
+position = Vector2(480, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WoodBarrier" unique_id=1411933478]
+shape = SubResource("RectangleShape2D_cm0px")
+
+[node name="Visual" type="ColorRect" parent="WoodBarrier" unique_id=2127560998]
+offset_left = -8.0
+offset_top = -40.0
+offset_right = 8.0
+offset_bottom = 40.0
+color = Color(0.55, 0.4, 0.2, 1)
+
+[node name="Interactable" type="Area2D" parent="WoodBarrier" unique_id=1798014083 node_paths=PackedStringArray("node_to_free")]
+script = ExtResource("6_n256s")
+prompt = "Quemar los tablones"
+required_item = "dardo_fuego"
+locked_message = "Necesitas fuego para quemar esto."
+node_to_free = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WoodBarrier/Interactable" unique_id=1356095980]
+shape = SubResource("RectangleShape2D_7a8xl")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1243363221 instance=ExtResource("7_pjfik")]
+position = Vector2(320, 300)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=867511745 instance=ExtResource("9_qrt8e")]
+
+[node name="CombatManager" type="CanvasLayer" parent="." unique_id=167742703 instance=ExtResource("11_qwgal")]
+layer = 2
+turn_hints = Array[String](["Pulsa 1 para lanzar un dardo con la cerbatana.", "Pulsa 2 para cubrirte con el poncho y bloquear su ataque.", "¡Ahora lanza otro dardo para vencerlo!"])

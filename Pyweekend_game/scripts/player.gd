@@ -18,18 +18,24 @@ signal prompt_changed(text: String)
 @export var speed: float = 140.0          ## Velocidad en px/seg
 @export var interact_reach: float = 20.0  ## Qué tan lejos "alcanza" la mano (px)
 
-# Capas de físicas (nómbralas en Project Settings > Layer Names > 2D Physics)
+# Capas de físicas 
 const LAYER_WORLD := 1         # Paredes, mesas, madera, diablitos... todo lo SÓLIDO
 const LAYER_PLAYER := 2        # El propio jugador
 const LAYER_INTERACTABLE := 3  # Zonas Interactable
 
-# Acciones de input. Se crean solas si no existen en Project Settings.
+# Acciones de input (TODAS las teclas del juego viven aquí).
+# Se crean solas si no existen en Project Settings.
 const ACTIONS := {
 	"move_up": [KEY_W, KEY_UP],
 	"move_down": [KEY_S, KEY_DOWN],
 	"move_left": [KEY_A, KEY_LEFT],
 	"move_right": [KEY_D, KEY_RIGHT],
 	"interact": [KEY_E],
+	# Combate por turnos (las usa combat_manager.gd)
+	"combat_dart": [KEY_1, KEY_KP_1],    # Lanzar dardo
+	"combat_poncho": [KEY_2, KEY_KP_2],  # Cubrirse con el poncho
+	"combat_fire": [KEY_3, KEY_KP_3],    # Dardo de fuego (si está desbloqueado)
+	"combat_water": [KEY_4, KEY_KP_4],   # Agua bendita (si la tiene)
 }
 
 ## Ponlo en false durante combates, diálogos, ventanas de tutorial o cinemáticas.

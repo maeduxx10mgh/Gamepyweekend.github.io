@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bo2732syckwbr"]
 
-[ext_resource type="PackedScene" uid="uid://cemuh6j016moy" path="res://Enemigos.tscn" id="1_k2kgw"]
-[ext_resource type="Texture2D" uid="uid://dx1f3e78o5dxs" path="res://Animacion/DiablitoRojo.png" id="2_3jdeh"]
+[ext_resource type="PackedScene" uid="uid://cemuh6j016moy" path="res://scenes/enemigos.tscn" id="1_k2kgw"]
+[ext_resource type="Texture2D" uid="uid://dx1f3e78o5dxs" path="res://assets/sprites/enemys/DiablitoRojo.png" id="2_3jdeh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dtls1"]
 atlas = ExtResource("2_3jdeh")
@@ -171,7 +171,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Node2D" unique_id=864953623 instance=ExtResource("1_k2kgw")]
+[node name="DiablitoRojo" unique_id=864953623 instance=ExtResource("1_k2kgw")]
+enemy_name = "Diablito rojo"
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=472410625]
 sprite_frames = SubResource("SpriteFrames_6yx6w")

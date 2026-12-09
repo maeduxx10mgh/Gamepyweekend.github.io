@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://60y587b2tlnf"
-path="res://.godot/imported/DiablitoAzul.png-4f1375ad62c482b226ab27e6ad79dd33.ctex"
+uid="uid://cxsi5ifb48m4f"
+path="res://.godot/imported/TilesBFuera.png-d78f9a991052b121e54f57a92dc565bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Animacion/DiablitoAzul.png"
-dest_files=["res://.godot/imported/DiablitoAzul.png-4f1375ad62c482b226ab27e6ad79dd33.ctex"]
+source_file="res://assets/tiles/TilesBFuera.png"
+dest_files=["res://.godot/imported/TilesBFuera.png-d78f9a991052b121e54f57a92dc565bb.ctex"]
 
 [params]
 

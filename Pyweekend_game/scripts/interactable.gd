@@ -11,7 +11,8 @@ extends Area2D
 ## Se emite cuando la interacción tuvo éxito. Conéctala para lo específico
 ## (iniciar combate, abrir diálogo, encender luz, etc.).
 signal interacted(player: Node)
-## Se emite cuando falta el objeto requerido (úsala para mostrar un mensaje).
+## Se emite cuando falta el objeto requerido.
+## (Además, el mensaje sale en pantalla solo: ver GameEvents.bus().message)
 signal blocked(player: Node, message: String)
 
 const LAYER_INTERACTABLE := 3  # Capa de físicas 3 = "Interactable"
@@ -26,7 +27,7 @@ const LAYER_INTERACTABLE := 3  # Capa de físicas 3 = "Interactable"
 @export var give_item: String = ""          ## Ej: "cerbatana" al recogerla
 
 @export_group("Efectos")
-@export var node_to_free: Node              ## Se elimina al interactuar 
+@export var node_to_free: Node              ## Se elimina al interactuar (tablones, maldición...)
 
 
 func _ready() -> void:
@@ -37,6 +38,10 @@ func _ready() -> void:
 	collision_mask = 0
 	monitoring = false
 
+	# Avisa si escribiste mal el id de un objeto en el Inspector.
+	_check_item_id(required_item, "required_item")
+	_check_item_id(give_item, "give_item")
+
 
 ## Lo llama el Player al pulsar E. Devuelve true si la interacción funcionó.
 func interact(player: Node) -> bool:
@@ -46,6 +51,7 @@ func interact(player: Node) -> bool:
 	# ¿Hace falta un objeto que el jugador aún no tiene?
 	if required_item != "" and not Inventory.has_item(required_item):
 		blocked.emit(player, locked_message)
+		GameEvents.bus().message.emit(locked_message)  # El HUD lo muestra en pantalla
 		return false
 
 	if give_item != "":
@@ -58,3 +64,10 @@ func interact(player: Node) -> bool:
 	if one_shot:
 		enabled = false
 	return true
+
+
+## Si el id no existe en Inventory.INFO, casi seguro es un error de tipeo
+## (y el objeto "nunca se consigue" o "nunca abre" sin ningún error visible).
+func _check_item_id(id: String, property: String) -> void:
+	if id != "" and not Inventory.is_known(id):
+		push_warning("Interactable '%s': %s = '%s' no existe en Inventory.INFO" % [name, property, id])

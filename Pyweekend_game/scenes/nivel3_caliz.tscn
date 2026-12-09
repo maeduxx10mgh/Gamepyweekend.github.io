@@ -1,0 +1,243 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tiles/church_tileset.tres" id="1_1kp0u"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia1.png" id="2_5jxe4"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia2.png" id="3_y68lo"]
+[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="4_qprqo"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Aros indicadores.png" id="5_6pwh3"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoRojo.tscn" id="6_frtyf"]
+[ext_resource type="Script" path="res://scripts/ambush_devil.gd" id="7_arn6c"]
+[ext_resource type="Script" path="res://scripts/persistent.gd" id="8_rvwxr"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoAzul.tscn" id="9_kcn3v"]
+[ext_resource type="Script" path="res://scripts/arriving_devil.gd" id="10_3pqtp"]
+[ext_resource type="Script" path="res://scripts/burnable_wood.gd" id="11_bn55i"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="12_bg8jm"]
+[ext_resource type="Script" path="res://scripts/room_objective.gd" id="13_liffg"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="14_6huw6"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="15_oq0d5"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="16_cewm0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dihsx"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjls0"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4oor"]
+size = Vector2(28, 24)
+
+[sub_resource type="Gradient" id="Gradient_njmtp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kq2jg"]
+gradient = SubResource("Gradient_njmtp")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e43ge"]
+size = Vector2(58, 40)
+
+[node name="Nivel3Caliz" type="Node2D" unique_id=1970438874]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=2075954907]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAEAAAACAAEAAAABAAEAAAADAAEAAAABAAEAAAAEAAEAAAABAAEAAAAFAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAARAAEAAAABAAEAAAASAAEAAAABAAEAAAATAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAACAAEAAAACAAIAAAACAAEAAAADAAIAAAACAAEAAAAEAAIAAAACAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAACAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAEAAAANAAIAAAACAAEAAAAOAAIAAAACAAEAAAAPAAIAAAACAAEAAAAQAAIAAAACAAEAAAARAAIAAAACAAEAAAASAAIAAAACAAEAAAATAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAEAAAACAAMAAAACAAEAAAADAAMAAAACAAEAAAAEAAMAAAACAAEAAAAFAAMAAAACAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAACAAEAAAASAAMAAAACAAEAAAATAAMAAAABAAAAAAAAAAQAAAABAAAAAAABAAQAAAACAAEAAAACAAQAAAACAAEAAAADAAQAAAACAAEAAAAEAAQAAAACAAEAAAAFAAQAAAACAAEAAAAGAAQAAAACAAEAAAAHAAQAAAACAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAACAAEAAAALAAQAAAACAAEAAAAMAAQAAAACAAEAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAACAAEAAAASAAQAAAACAAEAAAATAAQAAAABAAAAAAAAAAUAAAABAAAAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAACAAEAAAAFAAUAAAACAAEAAAAGAAUAAAACAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAEAAAAKAAUAAAACAAEAAAALAAUAAAACAAEAAAAMAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAACAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAACAAEAAAASAAUAAAACAAEAAAATAAUAAAABAAAAAAAAAAYAAAABAAAAAAABAAYAAAABAAAAAAACAAYAAAABAAAAAAADAAYAAgACAAIAAAAEAAYAAgACAAIAAAAFAAYAAAABAAAAAAAGAAYAAAABAAAAAAAHAAYAAAABAAAAAAAIAAYAAAABAAAAAAAJAAYAAAABAAAAAAAKAAYAAAABAAAAAAALAAYAAgACAAIAAAAMAAYAAgACAAIAAAANAAYAAAABAAAAAAAOAAYAAAABAAAAAAAPAAYAAAABAAAAAAAQAAYAAAABAAAAAAARAAYAAAABAAAAAAASAAYAAAABAAAAAAATAAYAAAABAAAAAAAAAAcAAAABAAAAAAABAAcAAAABAAEAAAACAAcAAAABAAEAAAADAAcAAgACAAIAAAAEAAcAAgACAAIAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAAHAAcAAAABAAEAAAAIAAcAAAABAAEAAAAJAAcAAAABAAEAAAAKAAcAAAABAAEAAAALAAcAAgACAAIAAAAMAAcAAgACAAIAAAANAAcAAAABAAEAAAAOAAcAAAABAAEAAAAPAAcAAAABAAAAAAAQAAcAAAABAAEAAAARAAcAAAABAAEAAAASAAcAAAABAAEAAAATAAcAAAABAAAAAAAAAAgAAAABAAAAAAABAAgAAAACAAEAAAACAAgAAAACAAEAAAADAAgAAAACAAEAAAAEAAgAAAACAAEAAAAFAAgAAAACAAEAAAAGAAgAAAACAAEAAAAHAAgAAAACAAEAAAAIAAgAAAACAAEAAAAJAAgAAAACAAEAAAAKAAgAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAACAAEAAAANAAgAAAACAAEAAAAOAAgAAAACAAEAAAAPAAgAAAABAAAAAAAQAAgAAAACAAEAAAARAAgAAAACAAEAAAASAAgAAAACAAEAAAATAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAACAAEAAAAOAAkAAAACAAEAAAAPAAkAAAABAAEAAAAQAAkAAAACAAEAAAARAAkAAAACAAEAAAASAAkAAAACAAEAAAATAAkAAAABAAEAAAAAAAoAAAABAAAAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAEAAAAFAAoAAAACAAEAAAAGAAoAAAACAAEAAAAHAAoAAAACAAEAAAAIAAoAAAACAAEAAAAJAAoAAAACAAEAAAAKAAoAAAACAAEAAAALAAoAAAACAAEAAAAMAAoAAAACAAEAAAANAAoAAAACAAEAAAAOAAoAAAACAAEAAAAPAAoAAAACAAEAAAAQAAoAAAACAAEAAAARAAoAAAACAAEAAAASAAoAAAACAAEAAAATAAoAAQAAAAIAAAAAAAsAAAABAAAAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAAEAAsAAAACAAEAAAAFAAsAAAACAAEAAAAGAAsAAAACAAEAAAAHAAsAAAACAAEAAAAIAAsAAAACAAEAAAAJAAsAAAACAAEAAAAKAAsAAAACAAEAAAALAAsAAAACAAEAAAAMAAsAAAACAAEAAAANAAsAAAACAAEAAAAOAAsAAAACAAEAAAAPAAsAAAACAAEAAAAQAAsAAAACAAEAAAARAAsAAAACAAEAAAASAAsAAAACAAEAAAATAAsAAQAAAAIAAAAAAAwAAAABAAAAAAABAAwAAAACAAEAAAACAAwAAAACAAEAAAADAAwAAAACAAEAAAAEAAwAAAACAAEAAAAFAAwAAAACAAEAAAAGAAwAAAACAAEAAAAHAAwAAAACAAEAAAAIAAwAAAACAAEAAAAJAAwAAAACAAEAAAAKAAwAAAACAAEAAAALAAwAAAACAAEAAAAMAAwAAAACAAEAAAANAAwAAAACAAEAAAAOAAwAAAACAAEAAAAPAAwAAAABAAAAAAAQAAwAAAACAAEAAAARAAwAAAACAAEAAAASAAwAAAACAAEAAAATAAwAAAABAAAAAAAAAA0AAAABAAAAAAABAA0AAAACAAEAAAACAA0AAAACAAEAAAADAA0AAAACAAEAAAAEAA0AAAACAAEAAAAFAA0AAAACAAEAAAAGAA0AAAACAAEAAAAHAA0AAAACAAEAAAAIAA0AAAACAAEAAAAJAA0AAAACAAEAAAAKAA0AAAACAAEAAAALAA0AAAACAAEAAAAMAA0AAAACAAEAAAANAA0AAAACAAEAAAAOAA0AAAACAAEAAAAPAA0AAAABAAAAAAAQAA0AAAACAAEAAAARAA0AAAACAAEAAAASAA0AAAACAAEAAAATAA0AAAABAAAAAAAAAA4AAAABAAAAAAABAA4AAAACAAEAAAACAA4AAAACAAEAAAADAA4AAAACAAEAAAAEAA4AAAACAAEAAAAFAA4AAAACAAEAAAAGAA4AAAACAAEAAAAHAA4AAAACAAEAAAAIAA4AAAACAAEAAAAJAA4AAAACAAEAAAAKAA4AAAACAAEAAAALAA4AAAACAAEAAAAMAA4AAAACAAEAAAANAA4AAAACAAEAAAAOAA4AAAACAAEAAAAPAA4AAAABAAAAAAAQAA4AAAACAAEAAAARAA4AAAACAAEAAAASAA4AAAACAAEAAAATAA4AAAABAAAAAAAAAA8AAAABAAAAAAABAA8AAAABAAAAAAACAA8AAAABAAAAAAADAA8AAAABAAAAAAAEAA8AAAABAAAAAAAFAA8AAAABAAAAAAAGAA8AAAABAAAAAAAHAA8AAAABAAAAAAAIAA8AAAABAAAAAAAJAA8AAAABAAAAAAAKAA8AAAABAAAAAAALAA8AAAABAAAAAAAMAA8AAAABAAAAAAANAA8AAAABAAAAAAAOAA8AAAABAAAAAAAPAA8AAAABAAAAAAAQAA8AAQAAAAIAAAARAA8AAQAAAAIAAAASAA8AAAABAAAAAAATAA8AAAABAAAAAAA=")
+tile_set = ExtResource("1_1kp0u")
+
+[node name="Vitral1" type="Sprite2D" parent="." unique_id=1969446255]
+position = Vector2(128, 32)
+texture = ExtResource("2_5jxe4")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Vitral2" type="Sprite2D" parent="." unique_id=1381231384]
+position = Vector2(512, 32)
+texture = ExtResource("2_5jxe4")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="EstatuaIzq" type="StaticBody2D" parent="." unique_id=1025390422]
+position = Vector2(272, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="EstatuaIzq" unique_id=1623083054]
+texture = ExtResource("3_y68lo")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EstatuaIzq" unique_id=1033051582]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_dihsx")
+
+[node name="EstatuaDer" type="StaticBody2D" parent="." unique_id=1167559902]
+position = Vector2(368, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="EstatuaDer" unique_id=43514430]
+texture = ExtResource("3_y68lo")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EstatuaDer" unique_id=696383683]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_mjls0")
+
+[node name="Caliz" type="StaticBody2D" parent="." unique_id=1410306993]
+position = Vector2(320, 112)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Caliz" unique_id=700329926]
+texture = ExtResource("3_y68lo")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Caliz" unique_id=522342307]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_m4oor")
+
+[node name="PickupFuego" parent="Caliz" unique_id=1073678428 instance=ExtResource("4_qprqo")]
+position = Vector2(0, 8)
+item_id = "dardo_fuego"
+prompt = "Tomar el fuego del cáliz"
+remove_on_pickup = false
+
+[node name="Brillo" type="Sprite2D" parent="Caliz/PickupFuego" unique_id=566258921]
+position = Vector2(0, -24)
+texture = ExtResource("5_6pwh3")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="LuzCaliz" type="PointLight2D" parent="." unique_id=1560130142]
+position = Vector2(320, 96)
+color = Color(1, 0.6, 0.2, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_kq2jg")
+texture_scale = 0.625
+
+[node name="DiablitoEscalera" parent="." unique_id=864953623 instance=ExtResource("6_frtyf")]
+position = Vector2(128, 128)
+script = ExtResource("7_arn6c")
+detection_radius = 56.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Diablito de la escalera"
+hits_to_defeat = 4
+player_hp = 6
+heavy_every = 3
+
+[node name="Persistent" type="Node" parent="DiablitoEscalera" unique_id=1186735296]
+script = ExtResource("8_rvwxr")
+
+[node name="Mesa" type="StaticBody2D" parent="." unique_id=5956043]
+position = Vector2(208, 112)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Mesa" unique_id=72367]
+texture = ExtResource("2_5jxe4")
+region_enabled = true
+region_rect = Rect2(2, 96, 62, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mesa" unique_id=1108839416]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_e43ge")
+
+[node name="PieEscalera" type="Marker2D" parent="." unique_id=1056637388]
+position = Vector2(384, 336)
+
+[node name="DiablitoLlegada" parent="." unique_id=1185513744 node_paths=PackedStringArray("trigger_point") instance=ExtResource("9_kcn3v")]
+position = Vector2(-96, 352)
+script = ExtResource("10_3pqtp")
+trigger_point = NodePath("../PieEscalera")
+trigger_radius = 112.0
+appear_with_item = "dardo_fuego"
+arrive_seconds = 1.2
+stop_distance = 40.0
+detection_radius = 64.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito llega corriendo!"
+enemy_name = "Diablito furioso"
+hits_to_defeat = 5
+player_hp = 7
+heavy_every = 3
+catalog_id = "azul"
+
+[node name="Persistent" type="Node" parent="DiablitoLlegada" unique_id=1088113456]
+script = ExtResource("8_rvwxr")
+
+[node name="MaderaSalida" type="Node2D" parent="." unique_id=1691746900 node_paths=PackedStringArray("guardians")]
+position = Vector2(496, 352)
+script = ExtResource("11_bn55i")
+guardians = [NodePath("../DiablitoLlegada")]
+appear_with_item = "dardo_fuego"
+guardians_message = "¡Primero derrota al diablito!"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="MaderaSalida" unique_id=1350633984]
+texture = ExtResource("2_5jxe4")
+region_enabled = true
+region_rect = Rect2(96, 32, 32, 64)
+
+[node name="PuertaEntrada" type="Node2D" parent="." unique_id=1060671752]
+position = Vector2(624, 352)
+script = ExtResource("12_bg8jm")
+target_scene = "res://scenes/nivel2_laberinto.tscn"
+door_id = "n3_entrada"
+target_door_id = "n2_salida"
+spawn_offset = Vector2(-40, 0)
+prompt_text = "Volver al pasillo"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaEntrada" unique_id=1158951223]
+scale = Vector2(1, 2)
+texture = ExtResource("3_y68lo")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="PuertaAtajo" type="Node2D" parent="." unique_id=82444278]
+position = Vector2(544, 496)
+script = ExtResource("12_bg8jm")
+target_scene = "res://scenes/nivel2_laberinto.tscn"
+door_id = "n3_atajo"
+target_door_id = "n2_atajo"
+spawn_offset = Vector2(0, -48)
+prompt_text = "Atajo de regreso"
+shortcut_flag = "atajo_laberinto"
+shortcut_opened_message = "Abriste un atajo: ya no tienes que cruzar el laberinto."
+size = Vector2(64, 32)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaAtajo" unique_id=982727537]
+scale = Vector2(2, 1)
+texture = ExtResource("3_y68lo")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Mision" type="Node" parent="." unique_id=141826812 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("13_liffg")
+text = "Encuentra el fuego sagrado."
+hide_when_item = "dardo_fuego"
+hints = Array[String](["El fuego sagrado arde en lo alto, entre guardianes de piedra.", "Hay dos escaleras, pero solo una está vigilada."])
+hint_target = NodePath("../Caliz")
+
+[node name="Mision2" type="Node" parent="." unique_id=369972253 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("13_liffg")
+text = "Escapa de la sala del cáliz."
+hide_when_flag = "res://scenes/nivel3_caliz.tscn::MaderaSalida"
+hints = Array[String](["Te encerraron con madera... pero ahora el fuego te obedece.", "Lo que te encierra arde igual que cualquier otra madera."])
+hint_target = NodePath("../MaderaSalida")
+
+[node name="Mision3" type="Node" parent="." unique_id=573290672 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("13_liffg")
+text = "Vuelve a la sala central."
+hide_when_item = "agua_bendita"
+hints = Array[String](["No hace falta cruzar el laberinto otra vez.", "Hay una salida en esta sala que todavía no has usado."])
+hint_target = NodePath("../PuertaAtajo")
+
+[node name="Player" parent="." unique_id=1339803167 instance=ExtResource("14_6huw6")]
+position = Vector2(560, 352)
+
+[node name="HUD" parent="." unique_id=867511745 instance=ExtResource("15_oq0d5")]
+
+[node name="CombatManager" parent="." unique_id=167742703 instance=ExtResource("16_cewm0")]

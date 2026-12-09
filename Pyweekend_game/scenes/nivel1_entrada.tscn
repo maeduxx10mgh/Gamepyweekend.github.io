@@ -1,0 +1,155 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tiles/church_tileset.tres" id="1_dbh6r"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia1.png" id="2_rlmiw"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="3_cal18"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia2.png" id="4_wcimq"]
+[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="5_mg62n"]
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="6_2dynt"]
+[ext_resource type="Script" path="res://scripts/persistent.gd" id="7_cq541"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoRojo.tscn" id="8_7xva6"]
+[ext_resource type="Script" path="res://scripts/sleeping_devil.gd" id="9_kv6am"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="10_dnkbo"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="11_jk0nt"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="12_04ywf"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="13_b4gpo"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="14_5ffbk"]
+[ext_resource type="Script" path="res://scripts/combat_manager.gd" id="15_kw40a"]
+[ext_resource type="Script" path="res://scripts/tutorial_popup.gd" id="16_3resd"]
+[ext_resource type="Script" path="res://scripts/room_objective.gd" id="17_pistas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70i8j"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gry1a"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_awv88"]
+size = Vector2(52, 12)
+
+[node name="Nivel1Entrada" type="Node2D" unique_id=684976972]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=2099608751]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAAAAAUAAAABAAAAAAAAAAYAAAABAAAAAAAAAAcAAAABAAAAAAAAAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAAAAAABAAAAAAABAAEAAAABAAEAAAABAAIAAAACAAEAAAABAAMAAAACAAEAAAABAAQAAAACAAEAAAABAAUAAAACAAEAAAABAAYAAAACAAEAAAABAAcAAAACAAEAAAABAAgAAAACAAEAAAABAAkAAAABAAAAAAACAAAAAAABAAAAAAACAAEAAAABAAEAAAACAAIAAAACAAEAAAACAAMAAAACAAEAAAACAAQAAAACAAEAAAACAAUAAAACAAEAAAACAAYAAAACAAEAAAACAAcAAAACAAEAAAACAAgAAAACAAEAAAACAAkAAAABAAAAAAADAAAAAAABAAAAAAADAAEAAAABAAEAAAADAAIAAAACAAEAAAADAAMAAAACAAEAAAADAAQAAAACAAEAAAADAAUAAAACAAEAAAADAAYAAAACAAEAAAADAAcAAAACAAEAAAADAAgAAAACAAEAAAADAAkAAAABAAAAAAAEAAAAAAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAACAAEAAAAEAAMAAAACAAEAAAAEAAQAAAACAAEAAAAEAAUAAAACAAEAAAAEAAYAAAACAAEAAAAEAAcAAAACAAEAAAAEAAgAAAACAAEAAAAEAAkAAAABAAAAAAAFAAAAAAABAAAAAAAFAAEAAAABAAEAAAAFAAIAAAACAAEAAAAFAAMAAAACAAEAAAAFAAQAAAACAAEAAAAFAAUAAAACAAEAAAAFAAYAAAACAAEAAAAFAAcAAAACAAEAAAAFAAgAAAACAAEAAAAFAAkAAAABAAAAAAAGAAAAAAABAAAAAAAGAAEAAAABAAEAAAAGAAIAAAACAAEAAAAGAAMAAAACAAEAAAAGAAQAAAACAAEAAAAGAAUAAAACAAEAAAAGAAYAAAACAAEAAAAGAAcAAAACAAEAAAAGAAgAAAACAAEAAAAGAAkAAAABAAAAAAAHAAAAAAABAAAAAAAHAAEAAAABAAEAAAAHAAIAAAACAAEAAAAHAAMAAAACAAEAAAAHAAQAAAACAAEAAAAHAAUAAAACAAEAAAAHAAYAAAACAAEAAAAHAAcAAAACAAEAAAAHAAgAAAACAAEAAAAHAAkAAAABAAAAAAAIAAAAAAABAAAAAAAIAAEAAAABAAEAAAAIAAIAAAACAAEAAAAIAAMAAAACAAEAAAAIAAQAAAACAAEAAAAIAAUAAAACAAEAAAAIAAYAAAACAAEAAAAIAAcAAAACAAEAAAAIAAgAAAACAAEAAAAIAAkAAAABAAAAAAAJAAAAAAABAAAAAAAJAAEAAAABAAEAAAAJAAIAAAACAAEAAAAJAAMAAAACAAEAAAAJAAQAAAACAAEAAAAJAAUAAAACAAEAAAAJAAYAAAACAAEAAAAJAAcAAAACAAEAAAAJAAgAAAACAAEAAAAJAAkAAAABAAAAAAAKAAAAAAABAAAAAAAKAAEAAAABAAEAAAAKAAIAAAACAAEAAAAKAAMAAAACAAEAAAAKAAQAAAACAAEAAAAKAAUAAAACAAEAAAAKAAYAAAACAAEAAAAKAAcAAAACAAEAAAAKAAgAAAACAAEAAAAKAAkAAAABAAAAAAALAAAAAAABAAAAAAALAAEAAAABAAEAAAALAAIAAAACAAEAAAALAAMAAAACAAEAAAALAAQAAAACAAEAAAALAAUAAAACAAEAAAALAAYAAAACAAEAAAALAAcAAAACAAEAAAALAAgAAAACAAEAAAALAAkAAAABAAAAAAAMAAAAAAABAAAAAAAMAAEAAAABAAEAAAAMAAIAAAACAAEAAAAMAAMAAAACAAEAAAAMAAQAAAACAAEAAAAMAAUAAAACAAEAAAAMAAYAAAACAAEAAAAMAAcAAAACAAEAAAAMAAgAAAACAAEAAAAMAAkAAAABAAAAAAANAAAAAAABAAAAAAANAAEAAAABAAEAAAANAAIAAAACAAEAAAANAAMAAAACAAEAAAANAAQAAAACAAEAAAANAAUAAAACAAEAAAANAAYAAAACAAEAAAANAAcAAAACAAEAAAANAAgAAAACAAEAAAANAAkAAAABAAAAAAAOAAAAAAABAAAAAAAOAAEAAAABAAEAAAAOAAIAAAACAAEAAAAOAAMAAAACAAEAAAAOAAQAAAACAAEAAAAOAAUAAAACAAEAAAAOAAYAAAACAAEAAAAOAAcAAAACAAEAAAAOAAgAAAACAAEAAAAOAAkAAAABAAAAAAAPAAAAAAABAAAAAAAPAAEAAAABAAEAAAAPAAIAAAACAAEAAAAPAAMAAAACAAEAAAAPAAQAAAACAAEAAAAPAAUAAAACAAEAAAAPAAYAAAACAAEAAAAPAAcAAAACAAEAAAAPAAgAAAACAAEAAAAPAAkAAAABAAAAAAAQAAAAAAABAAAAAAAQAAEAAAABAAEAAAAQAAIAAAACAAEAAAAQAAMAAAACAAEAAAAQAAQAAAACAAEAAAAQAAUAAAACAAEAAAAQAAYAAAACAAEAAAAQAAcAAAACAAEAAAAQAAgAAAACAAEAAAAQAAkAAAABAAAAAAARAAAAAAABAAAAAAARAAEAAAABAAAAAAARAAIAAAABAAAAAAARAAMAAAABAAAAAAARAAQAAAABAAAAAAARAAUAAAABAAAAAAARAAYAAAABAAAAAAARAAcAAAABAAAAAAARAAgAAAABAAAAAAARAAkAAAABAAAAAAA=")
+tile_set = ExtResource("1_dbh6r")
+
+[node name="Vitral1" type="Sprite2D" parent="." unique_id=2087464308]
+position = Vector2(176, 32)
+texture = ExtResource("2_rlmiw")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Vitral2" type="Sprite2D" parent="." unique_id=471713826]
+position = Vector2(400, 32)
+texture = ExtResource("2_rlmiw")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Columna1" type="Sprite2D" parent="." unique_id=733654311]
+position = Vector2(112, 48)
+texture = ExtResource("2_rlmiw")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="ColumnaCuerpo1" type="StaticBody2D" parent="." unique_id=1425488928]
+position = Vector2(112, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColumnaCuerpo1" unique_id=411499630]
+shape = SubResource("RectangleShape2D_70i8j")
+
+[node name="Columna2" type="Sprite2D" parent="." unique_id=1312009505]
+position = Vector2(464, 48)
+texture = ExtResource("2_rlmiw")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="ColumnaCuerpo2" type="StaticBody2D" parent="." unique_id=1888955001]
+position = Vector2(464, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColumnaCuerpo2" unique_id=1779327117]
+shape = SubResource("RectangleShape2D_gry1a")
+
+[node name="PuertaIglesia" type="Node2D" parent="." unique_id=1023170398]
+position = Vector2(288, 48)
+script = ExtResource("3_cal18")
+target_scene = "res://scenes/sala_central.tscn"
+door_id = "n1_entrada"
+target_door_id = "central_entrada"
+spawn_offset = Vector2(0, 64)
+prompt_text = "Entrar a la iglesia"
+required_flag = "diablito_dormido_vencido"
+locked_message = "El diablito dormido bloquea la puerta."
+size = Vector2(64, 96)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaIglesia" unique_id=1264014147]
+texture = ExtResource("4_wcimq")
+region_enabled = true
+region_rect = Rect2(96, 64, 64, 96)
+
+[node name="Banco" type="StaticBody2D" parent="." unique_id=2047939177]
+position = Vector2(96, 208)
+
+[node name="Sprite" type="Sprite2D" parent="Banco" unique_id=1259050920]
+texture = ExtResource("4_wcimq")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Banco" unique_id=725524385]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_awv88")
+
+[node name="PickupCerbatana" type="Node2D" parent="." unique_id=1073678428 instance=ExtResource("5_mg62n")]
+position = Vector2(96, 204)
+script = ExtResource("6_2dynt")
+
+[node name="Persistent" type="Node" parent="PickupCerbatana" unique_id=2005086238]
+script = ExtResource("7_cq541")
+
+[node name="SpriteCerbatana" type="Sprite2D" parent="PickupCerbatana" unique_id=376868660]
+position = Vector2(0, -4)
+texture = ExtResource("4_wcimq")
+region_enabled = true
+region_rect = Rect2(33, 1, 31, 30)
+
+[node name="DiablitoDormido" type="StaticBody2D" parent="." unique_id=864953623 instance=ExtResource("8_7xva6")]
+position = Vector2(288, 128)
+script = ExtResource("9_kv6am")
+enemy_name = "Diablito dormido"
+
+[node name="Persistent" type="Node" parent="DiablitoDormido" unique_id=118348301]
+script = ExtResource("7_cq541")
+flag_on_done = "diablito_dormido_vencido"
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1339803167 instance=ExtResource("10_dnkbo")]
+position = Vector2(288, 270)
+script = ExtResource("11_jk0nt")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=867511745 instance=ExtResource("12_04ywf")]
+script = ExtResource("13_b4gpo")
+
+[node name="CombatManager" type="CanvasLayer" parent="." unique_id=167742703 instance=ExtResource("14_5ffbk")]
+layer = 2
+script = ExtResource("15_kw40a")
+
+[node name="TutorialWASD" type="CanvasLayer" parent="." unique_id=1952989741]
+script = ExtResource("16_3resd")
+
+[node name="Mision1" type="Node" parent="." node_paths=PackedStringArray("hint_target")]
+script = ExtResource("17_pistas")
+text = "Recoge la cerbatana de la mesa."
+hide_when_item = "cerbatana"
+hints = Array[String](["Ningún cazador entra a una iglesia maldita con las manos vacías.", "Tu cerbatana descansa donde los fieles se sientan a rezar."])
+hint_target = NodePath("../PickupCerbatana")
+
+[node name="Mision2" type="Node" parent="." node_paths=PackedStringArray("hint_target")]
+script = ExtResource("17_pistas")
+text = "Interactúa con el diablito dormido para combatir."
+hide_when_flag = "diablito_dormido_vencido"
+hints = Array[String](["Ese diablito no despertará solo... y dormido tampoco te deja pasar.", "Despiértalo de cerca. La cerbatana sabe el resto."])
+hint_target = NodePath("../DiablitoDormido")
+
+[node name="Mision3" type="Node" parent="." node_paths=PackedStringArray("hint_target")]
+script = ExtResource("17_pistas")
+text = "Entra a la iglesia."
+hints = Array[String](["Nada bloquea ya la entrada.", "Las puertas de la iglesia no se abren solas."])
+hint_target = NodePath("../PuertaIglesia")

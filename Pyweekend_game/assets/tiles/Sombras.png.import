@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx1f3e78o5dxs"
-path="res://.godot/imported/DiablitoRojo.png-3034f9319fb11e89805c813bdc36ab13.ctex"
+uid="uid://bluv15hnlq8vm"
+path="res://.godot/imported/Sombras.png-976b57bc9847916e8697540d6b679efa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Animacion/DiablitoRojo.png"
-dest_files=["res://.godot/imported/DiablitoRojo.png-3034f9319fb11e89805c813bdc36ab13.ctex"]
+source_file="res://assets/tiles/Sombras.png"
+dest_files=["res://.godot/imported/Sombras.png-976b57bc9847916e8697540d6b679efa.ctex"]
 
 [params]
 
