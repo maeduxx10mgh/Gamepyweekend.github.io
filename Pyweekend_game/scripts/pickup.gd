@@ -27,3 +27,11 @@ func _ready() -> void:
 	_interactable.prompt = prompt if prompt != "" else "Recoger " + Inventory.get_display_name(item_id)
 	if remove_on_pickup:
 		_interactable.node_to_free = self    # Al recogerlo, esta escena entera se elimina
+
+	# Si le agregas tu arte (un Sprite2D o AnimatedSprite2D hijo), el cuadrado amarillo desaparece.
+	var placeholder := get_node_or_null("Sprite") as ColorRect
+	if placeholder != null:
+		for child in get_children():
+			if child is Sprite2D or child is AnimatedSprite2D:
+				placeholder.hide()
+				break

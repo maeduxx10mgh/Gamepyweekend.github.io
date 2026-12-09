@@ -1,0 +1,266 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tiles/church_tileset.tres" id="1_nwbyk"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia1.png" id="2_5s7c8"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia2.png" id="3_omlo5"]
+[ext_resource type="PackedScene" path="res://scenes/pickup.tscn" id="4_g0yfm"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Aros indicadores.png" id="5_u7ouf"]
+[ext_resource type="Script" path="res://scripts/persistent.gd" id="6_loo1s"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoRojo.tscn" id="7_5k3v4"]
+[ext_resource type="Script" path="res://scripts/ambush_devil.gd" id="8_clts4"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoAzul.tscn" id="9_giqcu"]
+[ext_resource type="PackedScene" path="res://scenes/DiablitoVerde.tscn" id="10_cioim"]
+[ext_resource type="Script" path="res://scripts/burnable_wood.gd" id="11_gjava"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="12_xjii8"]
+[ext_resource type="Script" path="res://scripts/room_objective.gd" id="13_dobhm"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="14_i4opl"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="15_iwiwh"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="16_2kuwi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ehof8"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4l5b0"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44ip6"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewt6o"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7loi"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ma7r"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pjqh"]
+size = Vector2(28, 20)
+
+[node name="Nivel5Pila" type="Node2D" unique_id=566934783]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=642138120]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAEAAAACAAEAAAABAAEAAAADAAEAAAABAAEAAAAEAAEAAAABAAEAAAAFAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAARAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAACAAEAAAACAAIAAAACAAEAAAADAAIAAAACAAEAAAAEAAIAAAACAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAACAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAEAAAANAAIAAAACAAEAAAAOAAIAAAACAAEAAAAPAAIAAAACAAEAAAAQAAIAAAACAAEAAAARAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAEAAAACAAMAAAACAAEAAAADAAMAAAACAAEAAAAEAAMAAAACAAEAAAAFAAMAAAACAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAABAAAAAAAAAAQAAAABAAEAAAABAAQAAAACAAEAAAACAAQAAAACAAEAAAADAAQAAAACAAEAAAAEAAQAAAACAAEAAAAFAAQAAAACAAEAAAAGAAQAAAACAAEAAAAHAAQAAAACAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAACAAEAAAALAAQAAAACAAEAAAAMAAQAAAACAAEAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAABAAAAAAAAAAUAAQAAAAIAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAACAAEAAAAFAAUAAAACAAEAAAAGAAUAAAACAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAEAAAAKAAUAAAACAAEAAAALAAUAAAACAAEAAAAMAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAACAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAABAAAAAAAAAAYAAQAAAAIAAAABAAYAAAACAAEAAAACAAYAAAACAAEAAAADAAYAAAACAAEAAAAEAAYAAAACAAEAAAAFAAYAAAACAAEAAAAGAAYAAAACAAEAAAAHAAYAAAACAAEAAAAIAAYAAAACAAEAAAAJAAYAAAACAAEAAAAKAAYAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAANAAYAAAACAAEAAAAOAAYAAAACAAEAAAAPAAYAAAACAAEAAAAQAAYAAAACAAEAAAARAAYAAAABAAAAAAAAAAcAAAABAAAAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAAMAAcAAAACAAEAAAANAAcAAAACAAEAAAAOAAcAAAACAAEAAAAPAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAABAAAAAAAAAAgAAAABAAAAAAABAAgAAAACAAEAAAACAAgAAAACAAEAAAADAAgAAAACAAEAAAAEAAgAAAACAAEAAAAFAAgAAAACAAEAAAAGAAgAAAACAAEAAAAHAAgAAAACAAEAAAAIAAgAAAACAAEAAAAJAAgAAAACAAEAAAAKAAgAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAACAAEAAAANAAgAAAACAAEAAAAOAAgAAAACAAEAAAAPAAgAAAACAAEAAAAQAAgAAAACAAEAAAARAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAACAAEAAAAOAAkAAAACAAEAAAAPAAkAAAACAAEAAAAQAAkAAAACAAEAAAARAAkAAAABAAAAAAAAAAoAAAABAAAAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAEAAAAFAAoAAAACAAEAAAAGAAoAAAACAAEAAAAHAAoAAAACAAEAAAAIAAoAAAACAAEAAAAJAAoAAAACAAEAAAAKAAoAAAACAAEAAAALAAoAAAACAAEAAAAMAAoAAAACAAEAAAANAAoAAAACAAEAAAAOAAoAAAACAAEAAAAPAAoAAAACAAEAAAAQAAoAAAACAAEAAAARAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAABAAAAAAACAAsAAAABAAAAAAADAAsAAAABAAAAAAAEAAsAAAABAAAAAAAFAAsAAAABAAAAAAAGAAsAAAABAAAAAAAHAAsAAAABAAAAAAAIAAsAAAABAAAAAAAJAAsAAAABAAAAAAAKAAsAAAABAAAAAAALAAsAAAABAAAAAAAMAAsAAAABAAAAAAANAAsAAAABAAAAAAAOAAsAAAABAAAAAAAPAAsAAAABAAAAAAAQAAsAAAABAAAAAAARAAsAAAABAAAAAAA=")
+tile_set = ExtResource("1_nwbyk")
+
+[node name="Vitral1" type="Sprite2D" parent="." unique_id=1167306370]
+position = Vector2(160, 32)
+texture = ExtResource("2_5s7c8")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Vitral2" type="Sprite2D" parent="." unique_id=332355781]
+position = Vector2(416, 32)
+texture = ExtResource("2_5s7c8")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Columna1" type="StaticBody2D" parent="." unique_id=917171121]
+position = Vector2(96, 48)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Columna1" unique_id=1342745990]
+texture = ExtResource("2_5s7c8")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Columna1" unique_id=77353088]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_ehof8")
+
+[node name="Columna2" type="StaticBody2D" parent="." unique_id=1619983157]
+position = Vector2(480, 48)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Columna2" unique_id=1474980524]
+texture = ExtResource("2_5s7c8")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Columna2" unique_id=1852746181]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_4l5b0")
+
+[node name="EstatuaIzq" type="StaticBody2D" parent="." unique_id=452867856]
+position = Vector2(256, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="EstatuaIzq" unique_id=780302544]
+texture = ExtResource("3_omlo5")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EstatuaIzq" unique_id=1461137291]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_44ip6")
+
+[node name="EstatuaDer" type="StaticBody2D" parent="." unique_id=1458251270]
+position = Vector2(320, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="EstatuaDer" unique_id=655329373]
+texture = ExtResource("3_omlo5")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EstatuaDer" unique_id=1709299847]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_ewt6o")
+
+[node name="Banco1" type="StaticBody2D" parent="." unique_id=1224396703]
+position = Vector2(128, 304)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Banco1" unique_id=1315812666]
+texture = ExtResource("3_omlo5")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Banco1" unique_id=2012152643]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_j7loi")
+
+[node name="Banco2" type="StaticBody2D" parent="." unique_id=950358668]
+position = Vector2(448, 304)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Banco2" unique_id=390336402]
+texture = ExtResource("3_omlo5")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Banco2" unique_id=1391775942]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_1ma7r")
+
+[node name="Pila" type="StaticBody2D" parent="." unique_id=233636142]
+position = Vector2(288, 208)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Pila" unique_id=183726384]
+texture = ExtResource("2_5s7c8")
+region_enabled = true
+region_rect = Rect2(64, 112, 32, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pila" unique_id=2042857434]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_1pjqh")
+
+[node name="PickupAgua" parent="Pila" unique_id=1073678428 instance=ExtResource("4_g0yfm")]
+position = Vector2(0, 4)
+item_id = "agua_bendita"
+prompt = "Llenar la botella de agua bendita"
+
+[node name="Brillo" type="Sprite2D" parent="Pila/PickupAgua" unique_id=166024341]
+position = Vector2(0, -20)
+texture = ExtResource("5_u7ouf")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Persistent" type="Node" parent="Pila/PickupAgua" unique_id=489463841]
+script = ExtResource("6_loo1s")
+
+[node name="Guardian1" parent="." unique_id=864953623 instance=ExtResource("7_5k3v4")]
+position = Vector2(192, 208)
+script = ExtResource("8_clts4")
+detection_radius = 44.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Guardián de la pila"
+hits_to_defeat = 5
+player_hp = 7
+heavy_every = 3
+
+[node name="Persistent" type="Node" parent="Guardian1" unique_id=878854524]
+script = ExtResource("6_loo1s")
+
+[node name="Guardian2" parent="." unique_id=1154246132 instance=ExtResource("9_giqcu")]
+position = Vector2(384, 208)
+script = ExtResource("8_clts4")
+detection_radius = 44.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Guardián de la pila"
+hits_to_defeat = 5
+player_hp = 7
+heavy_every = 3
+catalog_id = "azul"
+
+[node name="Persistent" type="Node" parent="Guardian2" unique_id=1074327550]
+script = ExtResource("6_loo1s")
+
+[node name="Guardian3" parent="." unique_id=405021516 instance=ExtResource("10_cioim")]
+position = Vector2(288, 304)
+script = ExtResource("8_clts4")
+detection_radius = 44.0
+zone_size = Vector2(0, 0)
+alert_message = "¡Un diablito te descubrió!"
+enemy_name = "Guardián de la pila"
+hits_to_defeat = 5
+player_hp = 7
+heavy_every = 3
+catalog_id = "verde"
+
+[node name="Persistent" type="Node" parent="Guardian3" unique_id=830620294]
+script = ExtResource("6_loo1s")
+
+[node name="TablonesPila" type="Node2D" parent="." unique_id=1929368195 node_paths=PackedStringArray("guardians", "covers")]
+position = Vector2(288, 208)
+script = ExtResource("11_gjava")
+guardians = [NodePath("../Guardian1"), NodePath("../Guardian2"), NodePath("../Guardian3")]
+covers = NodePath("../Pila/PickupAgua")
+prompt = "Quemar los tablones"
+burn_message = "¡Los tablones arden! La pila de agua bendita queda libre."
+size = Vector2(44, 40)
+
+[node name="Sprite" type="Sprite2D" parent="TablonesPila" unique_id=463328740]
+rotation = 1.5707964
+texture = ExtResource("2_5s7c8")
+region_enabled = true
+region_rect = Rect2(96, 32, 32, 64)
+
+[node name="PuertaEntrada" type="Node2D" parent="." unique_id=1972994484]
+position = Vector2(16, 192)
+script = ExtResource("12_xjii8")
+target_scene = "res://scenes/nivel4_sala_oscura.tscn"
+door_id = "n5_entrada"
+target_door_id = "n4_salida"
+spawn_offset = Vector2(40, 0)
+prompt_text = "Volver a la sala oscura"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaEntrada" unique_id=1086175878]
+scale = Vector2(1, 2)
+texture = ExtResource("3_omlo5")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Mision" type="Node" parent="." unique_id=811867075 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("13_dobhm")
+text = "Libera la pila de agua bendita."
+hide_when_flag = "res://scenes/nivel5_pila.tscn::TablonesPila"
+hints = Array[String](["La pila está sellada y sus guardianes no se irán por las buenas.", "Mientras un guardián siga en pie, los tablones no arderán."])
+hint_target = NodePath("../TablonesPila")
+
+[node name="Mision2" type="Node" parent="." unique_id=1723006708 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("13_dobhm")
+text = "Toma el agua bendita."
+hide_when_item = "agua_bendita"
+hints = Array[String](["Lo sagrado ya no está oculto.", "Tu botella está vacía, y la pila, llena."])
+hint_target = NodePath("../Pila")
+
+[node name="Mision3" type="Node" parent="." unique_id=1280790977 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("13_dobhm")
+text = "Vuelve a la sala central."
+hide_when_flag = "maldicion_rota"
+hints = Array[String](["La maldición de la sala central espera lo que llevas en la botella.", "Vuelve por la oscuridad que ya iluminaste."])
+hint_target = NodePath("../PuertaEntrada")
+
+[node name="Player" parent="." unique_id=1339803167 instance=ExtResource("14_i4opl")]
+position = Vector2(64, 192)
+
+[node name="HUD" parent="." unique_id=867511745 instance=ExtResource("15_iwiwh")]
+
+[node name="CombatManager" parent="." unique_id=167742703 instance=ExtResource("16_2kuwi")]

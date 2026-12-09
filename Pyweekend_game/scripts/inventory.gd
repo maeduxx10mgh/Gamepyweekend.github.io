@@ -32,7 +32,7 @@ const INFO := {
 	},
 	AGUA_BENDITA: {
 		"name": "Agua bendita",
-		"message": "Obtuviste la botella de agua bendita.",
+		"message": "Obtuviste la botella de agua bendita. En combate: [4].",
 	},
 }
 

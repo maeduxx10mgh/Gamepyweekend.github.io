@@ -35,6 +35,7 @@ const ACTIONS := {
 	"combat_dart": [KEY_1, KEY_KP_1],    # Lanzar dardo
 	"combat_poncho": [KEY_2, KEY_KP_2],  # Cubrirse con el poncho
 	"combat_fire": [KEY_3, KEY_KP_3],    # Dardo de fuego (si está desbloqueado)
+	"combat_water": [KEY_4, KEY_KP_4],   # Agua bendita (si la tiene)
 }
 
 ## Ponlo en false durante combates, diálogos, ventanas de tutorial o cinemáticas.

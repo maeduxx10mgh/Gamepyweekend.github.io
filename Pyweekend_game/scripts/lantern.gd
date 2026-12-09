@@ -3,6 +3,8 @@
 ## Una vez encendida, sigue encendida al volver (Nivel 5: "la sala oscura ya iluminada").
 ##
 ## Nodo: Node2D con este script. Si no tiene un hijo PointLight2D llamado "Light", lo crea.
+## Arte opcional: dos hijos Sprite2D llamados "SpriteOff" (apagada) y "SpriteOn" (encendida);
+## el script muestra el que corresponda.
 ## La sala necesita un nodo CanvasModulate con dark_room.gd para verse oscura.
 class_name Lantern
 extends WorldObject
@@ -21,6 +23,8 @@ const LIGHT_TEXTURE_SIZE := 256
 
 var _lit := false
 var _light: PointLight2D
+var _sprite_off: CanvasItem
+var _sprite_on: CanvasItem
 
 
 func _ready() -> void:
@@ -40,6 +44,9 @@ func _ready() -> void:
 	_light.color = light_color
 	_light.energy = light_energy
 	_light.enabled = false
+	_sprite_off = get_node_or_null("SpriteOff") as CanvasItem
+	_sprite_on = get_node_or_null("SpriteOn") as CanvasItem
+	_refresh_sprites()
 
 	if start_lit or GameState.has_flag(GameState.key_for(self)):
 		_turn_on(false)
@@ -69,7 +76,15 @@ func _turn_on(animated: bool) -> void:
 		_light.energy = 0.0
 		create_tween().tween_property(_light, "energy", light_energy, 0.5)
 	queue_redraw()
+	_refresh_sprites()
 	lit.emit()
+
+
+func _refresh_sprites() -> void:
+	if is_instance_valid(_sprite_off):
+		_sprite_off.visible = not _lit
+	if is_instance_valid(_sprite_on):
+		_sprite_on.visible = _lit
 
 
 ## Círculo blanco que se desvanece hacia el borde (luz por defecto, sin arte).

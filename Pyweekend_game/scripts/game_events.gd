@@ -36,6 +36,10 @@ class Bus extends Node:
 	@warning_ignore("unused_signal")
 	signal objective_changed(text: String)
 
+	## Cambió una bandera de GameState (madera quemada, maldición rota, jefe derrotado...).
+	@warning_ignore("unused_signal")
+	signal flag_changed(flag: String)
+
 
 # Guarda el único Bus del juego. "static" = existe una sola vez y sobrevive al cambiar de escena.
 static var _bus: Bus = null

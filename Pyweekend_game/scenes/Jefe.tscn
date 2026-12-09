@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss_devil.gd" id="1_kqm5c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemys/Jefe.png" id="2_hbfdg"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3_tfd6n"]
+[ext_resource type="Script" path="res://scripts/persistent.gd" id="4_c32q6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5jh3"]
+atlas = ExtResource("2_hbfdg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmsst"]
+atlas = ExtResource("2_hbfdg")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ovjr"]
+atlas = ExtResource("2_hbfdg")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjopo"]
+atlas = ExtResource("2_hbfdg")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iltqa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5jh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmsst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ovjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjopo")
+}],
+"loop": 1,
+"name": &"Quieto_down",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cht8l"]
+size = Vector2(40, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfnxm"]
+size = Vector2(84, 84)
+
+[node name="Jefe" type="StaticBody2D" unique_id=1952717696]
+script = ExtResource("1_kqm5c")
+aura_radius = 40.0
+color = 0
+detection_radius = 80.0
+enemy_name = "Diablo mayor"
+hits_to_defeat = 8
+player_hp = 7
+heavy_every = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1483858638]
+sprite_frames = SubResource("SpriteFrames_iltqa")
+animation = &"Quieto_down"
+autoplay = "Quieto_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1246262792]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_cht8l")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1146222726]
+script = ExtResource("3_tfd6n")
+prompt = "Enfrentar al diablo mayor"
+required_item = "cerbatana"
+locked_message = "Necesitas la cerbatana para enfrentarlo."
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="Interactable" unique_id=1674504798]
+shape = SubResource("RectangleShape2D_vfnxm")
+
+[node name="Persistent" type="Node" parent="." unique_id=1382719934]
+script = ExtResource("4_c32q6")
+flag_on_done = "jefe_derrotado"

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Juego_ejemplo"
-run/main_scene="res://scenes/demo_room_poncho.tscn"
+run/main_scene="res://scenes/nivel1_entrada.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -26,4 +26,6 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.05, 0.04, 0.05, 1)

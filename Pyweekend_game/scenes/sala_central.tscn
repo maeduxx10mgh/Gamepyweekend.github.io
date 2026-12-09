@@ -1,0 +1,316 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://tiles/church_tileset.tres" id="1_f3k4k"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia1.png" id="2_8ovqm"]
+[ext_resource type="Texture2D" path="res://assets/tiles/Tiles Iglesia2.png" id="3_v2d0t"]
+[ext_resource type="Script" path="res://scripts/cursed_door.gd" id="4_hiqah"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="5_rbhgl"]
+[ext_resource type="Script" path="res://scripts/burnable_wood.gd" id="6_26lmo"]
+[ext_resource type="Script" path="res://scripts/room_objective.gd" id="7_fchwx"]
+[ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="8_5qp2r"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="9_4d02v"]
+[ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="10_1hy5t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjjar"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mxya"]
+size = Vector2(24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a3lhh"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1fj5"]
+size = Vector2(24, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fchjr"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_03a7p"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjxvp"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1qlp"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_djj3w"]
+size = Vector2(52, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjdsh"]
+size = Vector2(52, 12)
+
+[node name="SalaCentral" type="Node2D" unique_id=170234622]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=913599883]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAABAAEAAAACAAEAAAABAAEAAAADAAEAAAABAAEAAAAEAAEAAAABAAEAAAAFAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAARAAEAAAABAAEAAAASAAEAAAABAAEAAAATAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAACAAEAAAACAAIAAAACAAEAAAADAAIAAAACAAEAAAAEAAIAAAACAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAACAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAEAAAANAAIAAAACAAEAAAAOAAIAAAACAAEAAAAPAAIAAAACAAEAAAAQAAIAAAACAAEAAAARAAIAAAACAAEAAAASAAIAAAACAAEAAAATAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAEAAAACAAMAAAACAAEAAAADAAMAAAACAAEAAAAEAAMAAAACAAEAAAAFAAMAAAACAAEAAAAGAAMAAAACAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAKAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAACAAEAAAASAAMAAAACAAEAAAATAAMAAAABAAAAAAAAAAQAAAABAAAAAAABAAQAAAACAAEAAAACAAQAAAACAAEAAAADAAQAAAACAAEAAAAEAAQAAAACAAEAAAAFAAQAAAACAAEAAAAGAAQAAAACAAEAAAAHAAQAAAACAAEAAAAIAAQAAAACAAEAAAAJAAQAAAACAAEAAAAKAAQAAAACAAEAAAALAAQAAAACAAEAAAAMAAQAAAACAAEAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAACAAEAAAASAAQAAAACAAEAAAATAAQAAAABAAAAAAAAAAUAAAABAAEAAAABAAUAAAACAAEAAAACAAUAAAACAAEAAAADAAUAAAACAAEAAAAEAAUAAAACAAEAAAAFAAUAAAACAAEAAAAGAAUAAAACAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAEAAAAKAAUAAAACAAEAAAALAAUAAAACAAEAAAAMAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAACAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAACAAEAAAASAAUAAAACAAEAAAATAAUAAAABAAEAAAAAAAYAAQAAAAIAAAABAAYAAAACAAEAAAACAAYAAAACAAEAAAADAAYAAAACAAEAAAAEAAYAAAACAAEAAAAFAAYAAAACAAEAAAAGAAYAAAACAAEAAAAHAAYAAAACAAEAAAAIAAYAAAACAAEAAAAJAAYAAAACAAEAAAAKAAYAAAACAAEAAAALAAYAAAACAAEAAAAMAAYAAAACAAEAAAANAAYAAAACAAEAAAAOAAYAAAACAAEAAAAPAAYAAAACAAEAAAAQAAYAAAACAAEAAAARAAYAAAACAAEAAAASAAYAAAACAAEAAAATAAYAAQAAAAIAAAAAAAcAAQAAAAIAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAAMAAcAAAACAAEAAAANAAcAAAACAAEAAAAOAAcAAAACAAEAAAAPAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAACAAEAAAASAAcAAAACAAEAAAATAAcAAQAAAAIAAAAAAAgAAAABAAAAAAABAAgAAAACAAEAAAACAAgAAAACAAEAAAADAAgAAAACAAEAAAAEAAgAAAACAAEAAAAFAAgAAAACAAEAAAAGAAgAAAACAAEAAAAHAAgAAAACAAEAAAAIAAgAAAACAAEAAAAJAAgAAAACAAEAAAAKAAgAAAACAAEAAAALAAgAAAACAAEAAAAMAAgAAAACAAEAAAANAAgAAAACAAEAAAAOAAgAAAACAAEAAAAPAAgAAAACAAEAAAAQAAgAAAACAAEAAAARAAgAAAACAAEAAAASAAgAAAACAAEAAAATAAgAAAABAAAAAAAAAAkAAAABAAAAAAABAAkAAAACAAEAAAACAAkAAAACAAEAAAADAAkAAAACAAEAAAAEAAkAAAACAAEAAAAFAAkAAAACAAEAAAAGAAkAAAACAAEAAAAHAAkAAAACAAEAAAAIAAkAAAACAAEAAAAJAAkAAAACAAEAAAAKAAkAAAACAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAACAAEAAAAOAAkAAAACAAEAAAAPAAkAAAACAAEAAAAQAAkAAAACAAEAAAARAAkAAAACAAEAAAASAAkAAAACAAEAAAATAAkAAAABAAAAAAAAAAoAAAABAAAAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAACAAEAAAAFAAoAAAACAAEAAAAGAAoAAAACAAEAAAAHAAoAAAACAAEAAAAIAAoAAAACAAEAAAAJAAoAAAACAAEAAAAKAAoAAAACAAEAAAALAAoAAAACAAEAAAAMAAoAAAACAAEAAAANAAoAAAACAAEAAAAOAAoAAAACAAEAAAAPAAoAAAACAAEAAAAQAAoAAAACAAEAAAARAAoAAAACAAEAAAASAAoAAAACAAEAAAATAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAAEAAsAAAACAAEAAAAFAAsAAAACAAEAAAAGAAsAAAACAAEAAAAHAAsAAAACAAEAAAAIAAsAAAACAAEAAAAJAAsAAAACAAEAAAAKAAsAAAACAAEAAAALAAsAAAACAAEAAAAMAAsAAAACAAEAAAANAAsAAAACAAEAAAAOAAsAAAACAAEAAAAPAAsAAAACAAEAAAAQAAsAAAACAAEAAAARAAsAAAACAAEAAAASAAsAAAACAAEAAAATAAsAAAABAAAAAAAAAAwAAAABAAAAAAABAAwAAAACAAEAAAACAAwAAAACAAEAAAADAAwAAAACAAEAAAAEAAwAAAACAAEAAAAFAAwAAAACAAEAAAAGAAwAAAACAAEAAAAHAAwAAAACAAEAAAAIAAwAAAACAAEAAAAJAAwAAAACAAEAAAAKAAwAAAACAAEAAAALAAwAAAACAAEAAAAMAAwAAAACAAEAAAANAAwAAAACAAEAAAAOAAwAAAACAAEAAAAPAAwAAAACAAEAAAAQAAwAAAACAAEAAAARAAwAAAACAAEAAAASAAwAAAACAAEAAAATAAwAAAABAAAAAAAAAA0AAAABAAAAAAABAA0AAAABAAAAAAACAA0AAAABAAAAAAADAA0AAAABAAAAAAAEAA0AAAABAAAAAAAFAA0AAAABAAAAAAAGAA0AAAABAAAAAAAHAA0AAAABAAAAAAAIAA0AAAABAAAAAAAJAA0AAQAAAAIAAAAKAA0AAQAAAAIAAAALAA0AAAABAAAAAAAMAA0AAAABAAAAAAANAA0AAAABAAAAAAAOAA0AAAABAAAAAAAPAA0AAAABAAAAAAAQAA0AAAABAAAAAAARAA0AAAABAAAAAAASAA0AAAABAAAAAAATAA0AAAABAAAAAAA=")
+tile_set = ExtResource("1_f3k4k")
+
+[node name="Vitral1" type="Sprite2D" parent="." unique_id=1252506015]
+position = Vector2(96, 32)
+texture = ExtResource("2_8ovqm")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Vitral2" type="Sprite2D" parent="." unique_id=1183459649]
+position = Vector2(544, 32)
+texture = ExtResource("2_8ovqm")
+region_enabled = true
+region_rect = Rect2(110, 99, 36, 57)
+
+[node name="Columna1" type="StaticBody2D" parent="." unique_id=1361741777]
+position = Vector2(192, 48)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Columna1" unique_id=1394274024]
+texture = ExtResource("2_8ovqm")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Columna1" unique_id=377448842]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_pjjar")
+
+[node name="Columna2" type="StaticBody2D" parent="." unique_id=297348721]
+position = Vector2(448, 48)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="Columna2" unique_id=76099703]
+texture = ExtResource("2_8ovqm")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Columna2" unique_id=426002950]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_3mxya")
+
+[node name="EstatuaIzq" type="StaticBody2D" parent="." unique_id=568447534]
+position = Vector2(240, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="EstatuaIzq" unique_id=273794987]
+texture = ExtResource("3_v2d0t")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EstatuaIzq" unique_id=1533549588]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_a3lhh")
+
+[node name="EstatuaDer" type="StaticBody2D" parent="." unique_id=965201585]
+position = Vector2(400, 96)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="EstatuaDer" unique_id=1469217173]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EstatuaDer" unique_id=1753039218]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_b1fj5")
+
+[node name="BancoIzq1" type="StaticBody2D" parent="." unique_id=786786189]
+position = Vector2(160, 256)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BancoIzq1" unique_id=468235635]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancoIzq1" unique_id=72026339]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_fchjr")
+
+[node name="BancoDer1" type="StaticBody2D" parent="." unique_id=1410902409]
+position = Vector2(480, 256)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BancoDer1" unique_id=381355373]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancoDer1" unique_id=167843446]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_03a7p")
+
+[node name="BancoIzq2" type="StaticBody2D" parent="." unique_id=1011279769]
+position = Vector2(160, 304)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BancoIzq2" unique_id=2057875830]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancoIzq2" unique_id=1839223958]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_kjxvp")
+
+[node name="BancoDer2" type="StaticBody2D" parent="." unique_id=953542900]
+position = Vector2(480, 304)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BancoDer2" unique_id=811823582]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancoDer2" unique_id=59933784]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_o1qlp")
+
+[node name="BancoIzq3" type="StaticBody2D" parent="." unique_id=458210252]
+position = Vector2(160, 352)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BancoIzq3" unique_id=1401296725]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancoIzq3" unique_id=77467068]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_djj3w")
+
+[node name="BancoDer3" type="StaticBody2D" parent="." unique_id=74696183]
+position = Vector2(480, 352)
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="BancoDer3" unique_id=1019353359]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(6, 46, 52, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BancoDer3" unique_id=1674128949]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hjdsh")
+
+[node name="PuertaMaldita" type="Node2D" parent="." unique_id=1573561387 node_paths=PackedStringArray("curse_node")]
+position = Vector2(320, 48)
+script = ExtResource("4_hiqah")
+curse_node = NodePath("Maldicion")
+target_scene = "res://scenes/nivel6_escalera.tscn"
+door_id = "central_arriba"
+target_door_id = "n6_entrada"
+spawn_offset = Vector2(0, 64)
+prompt_text = "Subir a la zona superior"
+size = Vector2(64, 96)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaMaldita" unique_id=167730908]
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(96, 64, 64, 96)
+
+[node name="Maldicion" type="Sprite2D" parent="PuertaMaldita" unique_id=1214659819]
+position = Vector2(0, 8)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(32, 96, 32, 32)
+
+[node name="PuertaIzquierda" type="Node2D" parent="." unique_id=99291565]
+position = Vector2(16, 224)
+script = ExtResource("5_rbhgl")
+target_scene = "res://scenes/nivel2_laberinto.tscn"
+door_id = "central_izq"
+target_door_id = "n2_entrada"
+spawn_offset = Vector2(40, 0)
+prompt_text = "Ir al ala izquierda"
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaIzquierda" unique_id=1867308108]
+scale = Vector2(1, 2)
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="MaderaDerecha" type="Node2D" parent="." unique_id=792315061]
+position = Vector2(592, 224)
+script = ExtResource("6_26lmo")
+size = Vector2(28, 64)
+
+[node name="Sprite" type="Sprite2D" parent="MaderaDerecha" unique_id=395509316]
+texture = ExtResource("2_8ovqm")
+region_enabled = true
+region_rect = Rect2(96, 32, 32, 64)
+
+[node name="PuertaDerecha" type="Node2D" parent="." unique_id=574483925]
+position = Vector2(624, 224)
+script = ExtResource("5_rbhgl")
+target_scene = "res://scenes/nivel4_sala_oscura.tscn"
+door_id = "central_der"
+target_door_id = "n4_entrada"
+spawn_offset = Vector2(-64, 0)
+prompt_text = "Ir al ala derecha"
+required_flag = "res://scenes/sala_central.tscn::MaderaDerecha"
+locked_message = "La madera bloquea el paso. Necesitas fuego para quemarla."
+size = Vector2(32, 64)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaDerecha" unique_id=532774221]
+scale = Vector2(1, 2)
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="PuertaEntrada" type="Node2D" parent="." unique_id=1485548120]
+position = Vector2(320, 432)
+script = ExtResource("5_rbhgl")
+target_scene = "res://scenes/nivel1_entrada.tscn"
+door_id = "central_entrada"
+target_door_id = "n1_entrada"
+spawn_offset = Vector2(0, -48)
+prompt_text = "Salir a la entrada"
+size = Vector2(64, 32)
+
+[node name="Sprite" type="Sprite2D" parent="PuertaEntrada" unique_id=2078223635]
+scale = Vector2(2, 1)
+texture = ExtResource("3_v2d0t")
+region_enabled = true
+region_rect = Rect2(0, 64, 32, 32)
+
+[node name="Mision" type="Node" parent="." unique_id=1610264990 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("7_fchwx")
+text = "Explora el ala izquierda de la iglesia."
+hide_when_item = "dardo_fuego"
+hints = Array[String](["Tres caminos salen de esta sala, pero no todos te dejan pasar todavía.", "Solo uno de los caminos no está sellado ni por madera ni por maldición."])
+hint_target = NodePath("../PuertaIzquierda")
+
+[node name="Mision2" type="Node" parent="." unique_id=1940522275 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("7_fchwx")
+text = "Abre el paso al ala derecha."
+hide_when_flag = "res://scenes/sala_central.tscn::MaderaDerecha"
+hints = Array[String](["Esa madera no cede a la fuerza... pero el fuego del cáliz no conoce obstáculos.", "Lo que aprendiste a quemar en el ala izquierda también arde aquí."])
+hint_target = NodePath("../MaderaDerecha")
+
+[node name="Mision3" type="Node" parent="." unique_id=2108043303 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("7_fchwx")
+text = "Explora el ala derecha."
+hide_when_item = "agua_bendita"
+hints = Array[String](["La madera ya es ceniza. Lo que escondía sigue esperándote.", "Detrás de las cenizas empieza el ala derecha."])
+hint_target = NodePath("../PuertaDerecha")
+
+[node name="Mision4" type="Node" parent="." unique_id=44390808 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("7_fchwx")
+text = "Rompe la maldición."
+hide_when_flag = "maldicion_rota"
+hints = Array[String](["El ojo de esa puerta teme a lo sagrado.", "Lo que sacaste de la pila puede limpiar lo que el diablo ensució."])
+hint_target = NodePath("../PuertaMaldita")
+
+[node name="Mision5" type="Node" parent="." unique_id=1328004832 node_paths=PackedStringArray("hint_target")]
+script = ExtResource("7_fchwx")
+text = "Sube a la zona superior."
+hide_when_flag = "jefe_derrotado"
+hints = Array[String](["La maldición se ha roto. Más arriba te espera tu padre.", "El camino más alto de la iglesia ya no tiene guardián."])
+hint_target = NodePath("../PuertaMaldita")
+
+[node name="Player" parent="." unique_id=1339803167 instance=ExtResource("8_5qp2r")]
+position = Vector2(320, 368)
+
+[node name="HUD" parent="." unique_id=867511745 instance=ExtResource("9_4d02v")]
+
+[node name="CombatManager" parent="." unique_id=167742703 instance=ExtResource("10_1hy5t")]

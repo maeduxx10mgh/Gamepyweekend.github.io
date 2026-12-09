@@ -44,6 +44,7 @@ static func set_flag(flag: String, value: bool = true) -> void:
 	else:
 		_flags.erase(flag)
 	save()
+	GameEvents.bus().flag_changed.emit(flag)
 
 
 static func has_flag(flag: String) -> bool:
