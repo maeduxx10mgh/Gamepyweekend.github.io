@@ -22,7 +22,7 @@ enum Result { VICTORY, DEFEAT, FLED, RETREAT }  ## RETREAT = saliste tras perder
 
 ## Función que recibe el id de un objeto (String) y devuelve true si el jugador lo tiene.
 ## Si no se asigna, TODAS las acciones están desbloqueadas.
-## En este juego se asigna en demo_room.gd:  TurnCombat.item_checker = Inventory.has_item
+## En este juego se asigna en combat_manager.gd:  TurnCombat.item_checker = Inventory.has_item
 static var item_checker: Callable = Callable()
 
 const GUARD_MULT := 0.4     ## Con guardia recibes el 40% del daño
@@ -63,7 +63,7 @@ const ACTIONS := {
 	},
 	"defender": {
 		"name": "Guardia",
-		"desc": "Te cubres: el próximo golpe te hace un 60% menos de daño.",
+		"desc": "Te cubres con el poncho de tu padre: el próximo golpe te hace un 60% menos de daño.",
 		"items": [], "kind": "guard",
 	},
 	"huir": {
@@ -175,7 +175,7 @@ func perform_player_action(id: String, times: int = 1) -> void:
 	match kind:
 		"guard":
 			player_guarding = true
-			log_message.emit("Te cubres y esperas el golpe.")
+			log_message.emit("Te cubres con el poncho y esperas el golpe.")
 		"flee":
 			if randf() < FLEE_CHANCE:
 				log_message.emit("¡Logras escapar!")

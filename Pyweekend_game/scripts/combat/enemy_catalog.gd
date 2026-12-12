@@ -27,24 +27,23 @@ static func rojo() -> EnemyData:
 	return _devil("DiablitoRojo.png", "Diablito Rojo")
 
 
-## Resiste el fuego (mejor usa cerbatana o agua bendita).
+## Aguanta más y los dardos normales le hacen poco. Su punto débil (ColorDevil) es el dardo de fuego.
 static func azul() -> EnemyData:
 	var e := _devil("DiablitoAzul.png", "Diablito Azul")
 	e.max_hp = 45
 	e.attack_min = 3
 	e.attack_max = 6
-	e.fire_multiplier = 0.5
+	e.physical_multiplier = 0.75
 	e.holy_multiplier = 1.5
 	return e
 
 
-## Débil al fuego, pega más fuerte.
+## Menos vida pero pega más fuerte. Su punto débil (ColorDevil) es la cerbatana.
 static func verde() -> EnemyData:
 	var e := _devil("DiablitoVerde.png", "Diablito Verde")
 	e.max_hp = 35
 	e.attack_min = 5
 	e.attack_max = 8
-	e.fire_multiplier = 1.5
 	e.holy_multiplier = 1.5
 	return e
 

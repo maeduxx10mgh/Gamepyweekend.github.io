@@ -27,6 +27,9 @@ signal combat_started(enemy: Enemy)
 signal turn_started(turn: int)
 ## El combate terminó. won = true si ganó el jugador.
 signal combat_finished(won: bool)
+## El jugador cayó derrotado (también cada vez que pulsa "Rejugar"). Huir no cuenta.
+## Lo usa room_objective.gd para dar pistas tras varias derrotas.
+signal combat_lost
 
 ## Estados del combate. Un "enum" es una lista de nombres que Godot guarda como números:
 ## así escribimos State.PLAYER_TURN en vez de un 1 que nadie entiende.
@@ -110,6 +113,7 @@ func _end_combat(won: bool) -> void:
 		_say("¡Derrotaste a %s!" % _enemy.enemy_name)
 	else:
 		_say("%s te derrotó... ¡Inténtalo de nuevo!" % _enemy.enemy_name)
+		combat_lost.emit()
 	await _wait()
 
 	var enemy := _enemy
@@ -148,13 +152,23 @@ func _start_animated(enemy: Enemy, player: Player) -> void:
 	state = State.ENEMY_TURN  # Bloquea el modo clásico y avisa a los que preguntan "¿hay combate?"
 	_player.controls_enabled = false
 	_panel.hide()
-	PlayerStats.reset(player_stats_hp)  # player_hp del Enemy es de golpes (modo clásico), no de PV
 	combat_started.emit(enemy)
 
-	var ui := CombatUI.new()
-	ui.setup(enemy.combat_data(), animated_hints)
-	add_child(ui)
-	var result: int = await ui.finished
+	# DEFEAT llega cuando el jugador pulsa "Rejugar": el mismo combate vuelve a empezar.
+	# RETREAT = "Salir" tras perder. FLED = huyó.
+	var result: int = TurnCombat.Result.DEFEAT
+	while result == TurnCombat.Result.DEFEAT:
+		PlayerStats.reset(player_stats_hp)  # player_hp del Enemy es de golpes (modo clásico), no de PV
+		var ui := CombatUI.new()
+		ui.setup(enemy.combat_data(), animated_hints)
+		add_child(ui)
+		result = await ui.finished
+		if result == TurnCombat.Result.DEFEAT or result == TurnCombat.Result.RETREAT:
+			combat_lost.emit()
+		if result == TurnCombat.Result.DEFEAT and is_instance_valid(enemy):
+			_restart_enemy(enemy)
+		elif not is_instance_valid(enemy):
+			break
 
 	# VICTORY = ganó. DEFEAT / RETREAT / FLED = el enemigo se recupera.
 	var won := result == TurnCombat.Result.VICTORY
@@ -168,6 +182,14 @@ func _start_animated(enemy: Enemy, player: Player) -> void:
 		player.controls_enabled = true
 	state = State.IDLE
 	combat_finished.emit(won)
+
+
+## Antes de "Rejugar": el enemigo vuelve a su estado inicial (golpes y color del jefe),
+## sin el retroceso del jugador que hace AmbushDevil.reset() (sigue el combate).
+func _restart_enemy(enemy: Enemy) -> void:
+	enemy.hits_taken = 0
+	if enemy is BossDevil:
+		(enemy as BossDevil)._set_color(ColorDevil.DevilColor.GRIS)
 
 
 # ---------------------------------------------------------------------------

@@ -19,20 +19,25 @@ const AGUA_BENDITA := "agua_bendita"
 # --- Datos de cada objeto -----------------------------------------------------
 # "name"    -> cómo se muestra en el inventario
 # "message" -> mensaje al conseguirlo
+# "icon"    -> imagen en el inventario del HUD ("icon_frames" = cuadros en horizontal; se animan)
 # PARA AGREGAR UN OBJETO NUEVO: 1) crea su constante arriba, 2) agrégalo aquí,
 # 3) si usas Pickup, agrégalo también a la lista @export_enum de pickup.gd.
 const INFO := {
 	CERBATANA: {
 		"name": "Cerbatana",
-		"message": "Recogiste la cerbatana. En combate: [1] lanzar un dardo.",
+		"message": "Recogiste la cerbatana. En combate: botón Cerbatana.",
+		"icon": "res://assets/sprites/fx/dart.png",
 	},
 	DARDO_FUEGO: {
 		"name": "Dardo de fuego",
-		"message": "¡Dardos de fuego desbloqueados! En combate: [3]. También queman la madera.",
+		"message": "¡Dardos de fuego desbloqueados! En combate: botón Dardo de fuego. También queman la madera.",
+		"icon": "res://assets/sprites/fx/dart_fire.png",
+		"icon_frames": 2,
 	},
 	AGUA_BENDITA: {
 		"name": "Agua bendita",
-		"message": "Obtuviste la botella de agua bendita. En combate: [4].",
+		"message": "Obtuviste la botella de agua bendita. En combate: botón Agua bendita.",
+		"icon": "res://assets/sprites/fx/flask.png",
 	},
 }
 

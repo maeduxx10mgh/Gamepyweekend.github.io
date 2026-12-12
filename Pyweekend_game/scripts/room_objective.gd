@@ -136,12 +136,13 @@ func _connect_combat() -> void:
 	if not is_inside_tree():
 		return
 	var manager := get_tree().get_first_node_in_group("combat_manager")
-	if manager != null and manager.has_signal("combat_finished"):
-		manager.combat_finished.connect(_on_combat_finished)
+	if manager != null and manager.has_signal("combat_lost"):
+		manager.combat_lost.connect(_on_combat_lost)
 
 
-func _on_combat_finished(won: bool) -> void:
-	if won or not _is_leader() or _active == null:
+## Cada derrota (también cada "Rejugar" del combate animado). Huir no cuenta.
+func _on_combat_lost() -> void:
+	if not _is_leader() or _active == null:
 		return
 	_losses += 1
 	if _losses % LOSSES_FOR_HINT != 0:
