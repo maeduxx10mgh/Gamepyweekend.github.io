@@ -61,7 +61,7 @@ func combat_data() -> EnemyData:
 	if combat_hp > 0:
 		data.max_hp = combat_hp
 	_fill_combat_look(data)
-	data.on_hit = _combat_hit.bind(data)
+	data.on_hit = _combat_hit  # Sin bind(data): evita un ciclo de referencias (fuga al salir)
 	return data
 
 

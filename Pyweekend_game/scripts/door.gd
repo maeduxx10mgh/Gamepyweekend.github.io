@@ -61,6 +61,7 @@ func get_lock_message() -> String:
 func _on_interacted(_player: Node) -> void:
 	var lock := get_lock_message()
 	if lock != "":
+		AudioManager.door_sound(target_scene, true)  # Traqueteo: está cerrada
 		GameEvents.bus().message.emit(lock)
 		return
 
@@ -68,6 +69,7 @@ func _on_interacted(_player: Node) -> void:
 		GameState.set_flag(shortcut_flag)
 		GameEvents.bus().message.emit(shortcut_opened_message)
 
+	AudioManager.door_sound(target_scene, false)  # Crujido (pesado si lleva al jefe)
 	if target_scene == "":
 		_go_to_door_in_this_room()
 	else:

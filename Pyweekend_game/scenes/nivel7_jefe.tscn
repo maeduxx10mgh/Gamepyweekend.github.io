@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/PONCHO.tscn" id="9_8dmtw"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="10_kltwx"]
 [ext_resource type="PackedScene" path="res://scenes/combat_manager.tscn" id="11_s7nyt"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/boss_entrance.tscn" id="12_cinjefe"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/final.tscn" id="13_cinfinal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kt170"]
 size = Vector2(24, 16)
@@ -218,3 +220,7 @@ position = Vector2(320, 368)
 [node name="HUD" parent="." unique_id=867511745 instance=ExtResource("10_kltwx")]
 
 [node name="CombatManager" parent="." unique_id=167742703 instance=ExtResource("11_s7nyt")]
+
+[node name="CinematicaJefe" parent="." instance=ExtResource("12_cinjefe")]
+
+[node name="CinematicaFinal" parent="." instance=ExtResource("13_cinfinal")]

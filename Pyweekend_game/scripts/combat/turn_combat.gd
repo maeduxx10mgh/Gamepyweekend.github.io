@@ -209,8 +209,9 @@ func _player_attack(id: String, action: Dictionary) -> void:
 	var dmg: int = maxi(1, roundi(base * mult))
 	enemy_hp = maxi(0, enemy_hp - dmg)
 	if enemy.on_hit.is_valid():
-		enemy.on_hit.call()  # Antes de avisar a la UI: así el color nuevo ya está listo
+		enemy.on_hit.call(enemy)  # Antes de avisar a la UI: así el color nuevo ya está listo
 	hit.emit("enemy", dmg)
+	if weak or elem_mult > 1.0: AudioManager.play_sfx("critico", 0.0, 0.0, 0.08)  # punto débil / muy efectivo
 
 	var text := "Usas %s: %d de daño." % [action["name"], dmg]
 	if weak:

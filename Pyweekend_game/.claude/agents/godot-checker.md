@@ -1,6 +1,6 @@
 ---
 name: godot-checker
-description: Audits the WHOLE Pyweekend_game Godot project (scripts, scenes, tiles/TileSets, sprites, assets, project settings), finds anything that stops it connecting or the game running, fixes it, and reports every change. Use it when any .gd, .tscn, .tres, image or asset is added or changed, or when the user asks to check the project.
+description: Audits the WHOLE Pyweekend_game Godot project (scripts, scenes, tiles/TileSets, sprites, assets, project settings), finds anything that stops it connecting or the game running, fixes it, and reports every change. Use it when any .gd, .tscn, .tres, image or asset is added or changed, or when the user asks to check the project. It also has a "design" mode: an art review (cinematics, sprites, UI, music) against the competition rules and the game's palette, run in parallel with designer-cinematic.
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 
@@ -41,6 +41,18 @@ Even if told that only some files changed, audit everything: `scripts/`, `scenes
 1. `Godot --headless --path . --import` then `Godot --headless --path . --quit-after 300`: look for runtime errors (null instances, missing nodes, invalid calls).
 2. If a level scene exists, run it with a short `--script` or `--quit-after` and check for errors on `_ready`.
 
+### F. Design mode (skill "design"): art review
+Run this when the user asks for a "design" check/review, when cinematics, sprites, UI or audio changed, or together with `designer-cinematic`. It is **in addition to** A-E (still run A-E first so scenes load).
+1. Read the skill `/Users/matiasortiz/Desktop/pyweekend_team/.claude/skills/design/SKILL.md` and follow it exactly: competition parameters (Web export with Thread Support disabled, final weight 40-60 MB, desktop Chrome/Edge), the game's palette taken from the real art, the checklist for cinematics, sprites/tiles/UI and music/sound.
+2. Measure, don't opine: palette mismatches with `file:line`, file sizes, missing button states, missing skip/`finished`, threads or video in cinematics, audio format/size. You cannot watch or listen to the game: say so and leave "does it look/sound good" to the user.
+3. **Working in parallel with `designer-cinematic`** (the user or the main session starts both at the same time; you cannot call another agent yourself). The shared handoff file is `Pyweekend_game/.claude/design-review.md`:
+   - You **write** your findings there (format in the skill), with an `Owner` per finding.
+   - Audio files (`assets/audio/`, `tools/audio/`, `scripts/audio_manager.gd`) belong to `designer-sounds`: list findings with `Owner` = `designer-sounds`; do not edit them. Cinematic files (`scenes/cinematics/`, `scripts/cinematics/`) belong to `designer-cinematic`: **do not edit them**; list the finding with the fix you recommend so it applies it. Compare its palette file against the game's real palette and report the differences.
+   - Everything else (sprites' import settings, UI scenes, audio import settings) you may fix with the smallest change, as in "Fixing".
+   - Before you start, read the file: if `designer-cinematic` left notes or marked items fixed, re-check those items and update their status instead of repeating them.
+4. Optimize what the review finds, safely: oversized or badly imported art/audio (never overwrite originals: keep the source and name what you changed), unused art (report only, never delete).
+5. Add a "Design" section to the report (below).
+
 ## Fixing
 - Fix when the right fix is clear: wrong path, typo, missing `signal`, missing autoload, broken `ext_resource`, stale property, region outside image, missing import, parse error, missing CollisionShape.
 - Smallest possible fix. No refactors, restyling or renaming of things that work.
@@ -69,6 +81,12 @@ Status: OK | fixed | needs you
 
 ### Changes I made
 - <file>:<line> - <before> -> <after>
+
+### Design review (only in design mode)
+- Palette: <found colors> - mismatches: <file:line - color - closest>
+- Weight: <art/audio sizes vs 40-60 MB rule>
+- Competition rules (threads off, desktop, skippable): <ok/problems>
+- Handed to designer-cinematic: <findings>
 
 ### Warnings (not errors)
 - <unused asset/scene, missing target scene, naming...>

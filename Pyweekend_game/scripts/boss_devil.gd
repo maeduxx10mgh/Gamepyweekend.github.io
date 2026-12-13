@@ -34,6 +34,7 @@ func _ready() -> void:
 func take_hit(amount: int = 1) -> void:
 	super(amount)
 	_set_color(CYCLE[(CYCLE.find(color) + 1) % CYCLE.size()])
+	AudioManager.play_sfx("cambio_jefe", 0.0, -2.0, 0.25)  # gris -> rojo -> azul
 
 
 func reset() -> void:

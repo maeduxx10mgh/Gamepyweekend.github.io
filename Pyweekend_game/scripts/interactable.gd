@@ -51,12 +51,14 @@ func interact(player: Node) -> bool:
 	# ¿Hace falta un objeto que el jugador aún no tiene?
 	if required_item != "" and not Inventory.has_item(required_item):
 		blocked.emit(player, locked_message)
+		AudioManager.play_sfx("bloqueado")
 		GameEvents.bus().message.emit(locked_message)  # El HUD lo muestra en pantalla
 		return false
 
 	if give_item != "":
 		Inventory.add_item(give_item)
 
+	AudioManager.interact_sound(give_item, get_parent())  # Objeto recogido / interacción
 	interacted.emit(player)
 
 	if is_instance_valid(node_to_free):

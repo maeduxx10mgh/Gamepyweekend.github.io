@@ -71,6 +71,7 @@ func _physics_process(_delta: float) -> void:
 
 	velocity = direction * speed
 	move_and_slide()  # Choca y se desliza por las paredes
+	AudioManager.footstep(self)  # Pasos: solo si se movió de verdad y tiene el control
 
 	_update_animation(direction != Vector2.ZERO)
 	_update_target()

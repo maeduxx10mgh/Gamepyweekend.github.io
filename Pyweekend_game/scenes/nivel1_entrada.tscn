@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/combat_manager.gd" id="15_kw40a"]
 [ext_resource type="Script" path="res://scripts/tutorial_popup.gd" id="16_3resd"]
 [ext_resource type="Script" path="res://scripts/room_objective.gd" id="17_pistas"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/intro.tscn" id="18_intro"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_70i8j"]
 size = Vector2(24, 16)
@@ -153,3 +154,5 @@ script = ExtResource("17_pistas")
 text = "Entra a la iglesia."
 hints = Array[String](["Nada bloquea ya la entrada.", "Las puertas de la iglesia no se abren solas."])
 hint_target = NodePath("../PuertaIglesia")
+
+[node name="Intro" parent="." instance=ExtResource("18_intro")]

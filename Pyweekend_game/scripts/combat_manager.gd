@@ -109,6 +109,7 @@ func start_combat(enemy: Enemy, player: Player) -> void:
 ## el resultado) sin congelar el juego.
 func _end_combat(won: bool) -> void:
 	state = State.ENEMY_TURN  # Sigue bloqueando teclas durante la pausa final
+	AudioManager.combat_result(TurnCombat.Result.VICTORY if won else TurnCombat.Result.DEFEAT)
 	if won:
 		_say("¡Derrotaste a %s!" % _enemy.enemy_name)
 	else:
@@ -234,6 +235,7 @@ func _throw_dart(weapon: String, required_item: String, damage: int) -> void:
 	# Se calcula ANTES de take_hit: el jefe cambia de color al recibir el golpe.
 	var dealt := _enemy.damage_from(required_item, damage)
 	_enemy.take_hit(dealt)
+	AudioManager.classic_attack(required_item, dealt > damage)
 	_say("Usas: %s. %s" % [weapon.to_lower(), "¡Golpe doble!" if dealt > damage else "¡Impacto!"])
 	_refresh_ui()
 	await _wait()
@@ -248,6 +250,7 @@ func _throw_dart(weapon: String, required_item: String, damage: int) -> void:
 func _use_poncho() -> void:
 	state = State.ENEMY_TURN
 	_blocking = true
+	AudioManager.play_sfx("defender")
 	_say("Te cubres con el poncho.")
 	_refresh_ui()
 	await _wait()
@@ -261,6 +264,7 @@ func _use_poncho() -> void:
 func _enemy_turn() -> void:
 	var heavy := _next_is_heavy()
 	_enemy_attacks += 1
+	AudioManager.combat_hit("player", heavy, _blocking)
 	if _blocking:
 		if heavy:
 			_say("¡El poncho detiene el golpe fuerte de %s!" % _enemy.enemy_name)

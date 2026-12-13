@@ -593,6 +593,7 @@ func _run_action(id: String) -> void:
 func _player_melee(id: String) -> void:
 	_player.play("run_right")
 	await _move(_player, _enemy_home + Vector2(-_enemy_reach(), 0.0), 0.32, Tween.EASE_IN)
+	AudioManager.play_sfx("golpe")
 	_spawn_fx("fx/impact.png", Vector2(32, 32), 4, _enemy_home + Vector2(-0.3 * _enemy_reach(), 0.0) + _enemy_body_offset(), 1.6)
 	_manager.perform_player_action(id)
 	await _wait(0.28)
@@ -605,6 +606,7 @@ func _player_melee(id: String) -> void:
 func _player_shoot(id: String, dart_file: String, frames: int) -> void:
 	_player.play("idle")
 	_nudge(_player, -4.0 * _unit)  # retroceso (sin esperar)
+	AudioManager.play_sfx(id)  # "cerbatana" o "dardo_fuego"
 	var dart := _make_anim_sprite(dart_file, Vector2(16, 10), frames, 12.0, true)
 	dart.scale = Vector2.ONE * _unit
 	dart.z_index = 6
@@ -648,12 +650,14 @@ func _throw_one_flask(end: Vector2) -> void:
 	flask.scale = Vector2.ONE * _unit
 	flask.z_index = 6
 	_stage.add_child(flask)
+	AudioManager.play_sfx("lanzar")
 	var start := _player_home + Vector2(10.0 * _unit, -20.0 * _unit)
 	var tween := create_tween()
 	tween.tween_method(_flask_step.bind(flask, start, end), 0.0, 1.0, FLASK_TIME)
 	await tween.finished
 	flask.queue_free()
 	_spawn_fx("fx/holy_splash.png", Vector2(32, 32), 4, end, 2.6, 10.0)
+	AudioManager.play_sfx("agua_bendita")
 
 
 func _flask_step(t: float, flask: Node2D, start: Vector2, end: Vector2) -> void:
@@ -664,6 +668,7 @@ func _flask_step(t: float, flask: Node2D, start: Vector2, end: Vector2) -> void:
 ## Guardia: aparece una burbuja protectora que dura hasta que el enemigo golpea.
 func _player_guard(id: String) -> void:
 	_manager.perform_player_action(id)
+	AudioManager.play_sfx("defender")
 	_shield.visible = true
 	_shield.scale = Vector2(0.2, 0.2)
 	var tween := create_tween()
@@ -676,6 +681,7 @@ func _player_guard(id: String) -> void:
 ## Huir: si sale bien corre fuera de la pantalla; si no, tropieza.
 func _player_flee(id: String) -> void:
 	_manager.perform_player_action(id)
+	AudioManager.play_sfx("huir" if _manager.state == TurnCombat.State.ENDED else "huir_falla")
 	if _manager.state == TurnCombat.State.ENDED:
 		_player.play("run_left")
 		await _move(_player, Vector2(-40.0 * _unit, _player_home.y), 0.7, Tween.EASE_IN)
@@ -693,6 +699,7 @@ func _enemy_turn_animated() -> void:
 
 	# Fase 1: la quemadura (si lo mata, _on_finished se encarga del final)
 	var was_burning := _manager.enemy_burn_turns > 0
+	if was_burning: AudioManager.play_sfx("quemadura")
 	if not _manager.enemy_burn_phase():
 		return
 	if was_burning:
@@ -716,6 +723,7 @@ func _enemy_lunge(heavy: bool) -> void:
 	_enemy.play("windup")
 	await _wait(0.2 if heavy else 0.35)
 	_enemy.play("strike")
+	AudioManager.play_sfx("zarpazo", 0.08, 2.0 if heavy else 0.0)
 	await _move(_enemy, _player_home + Vector2(_enemy_reach(), 0.0), 0.16 if heavy else 0.24, Tween.EASE_IN)
 	_spawn_fx("fx/impact.png", Vector2(32, 32), 4, _player_home + Vector2(6.0 * _unit, -14.0 * _unit), 2.2 if heavy else 1.6)
 	_manager.enemy_action_phase()   # aplica el daño (y la guardia, si la hay)
@@ -731,6 +739,7 @@ func _enemy_scare() -> void:
 	var tween := create_tween()
 	tween.tween_property(_enemy, "scale", _enemy_scale() * 1.3, 0.15)
 	tween.tween_property(_enemy, "scale", _enemy_scale(), 0.25)
+	AudioManager.play_sfx("susto")
 	_spawn_fx("fx/scare.png", Vector2(48, 48), 4, _player_home + Vector2(0.0, -14.0 * _unit), 2.4, 8.0)
 	await _wait(0.35)
 	_manager.enemy_action_phase()
@@ -744,6 +753,7 @@ func _enemy_charge() -> void:
 	tween.tween_property(_enemy, "scale", _enemy_scale() * Vector2(1.15, 0.85), 0.2)
 	tween.tween_property(_enemy, "scale", _enemy_scale(), 0.2)
 	_enemy.modulate = Color(1.6, 0.6, 0.6)
+	AudioManager.play_sfx("carga")
 	await _wait(0.5)
 	_manager.enemy_action_phase()
 	await _wait(0.3)
@@ -757,6 +767,7 @@ func _on_state_changed(_new_state: int) -> void:
 
 func _on_hit(target: String, amount: int) -> void:
 	var sprite: AnimatedSprite2D = _enemy if target == "enemy" else _player
+	AudioManager.combat_hit(target, amount >= _enemy_data.charge_min, _manager.player_guarding)
 	_flash(sprite, Color(1.0, 0.3, 0.3))
 	_float_number(sprite, amount)
 	_shake(_unit * (1.0 + amount / 6.0))
@@ -777,6 +788,7 @@ func _restore_enemy_pose() -> void:
 
 func _on_finished(result: int) -> void:
 	_result = result
+	AudioManager.combat_result(result)
 	_busy = true
 	_refresh()
 	match result:

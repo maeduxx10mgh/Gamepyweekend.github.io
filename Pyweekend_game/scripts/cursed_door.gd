@@ -37,10 +37,12 @@ func _on_interacted(player: Node) -> void:
 		super(player)  # Ya está abierta: cruza como cualquier puerta
 		return
 	if not Inventory.has_item(Inventory.AGUA_BENDITA):
+		AudioManager.door_sound(target_scene, true)  # Maldita: no se abre
 		GameEvents.bus().message.emit(curse_message)
 		return
 	# La botella NO se gasta: el jefe final también se combate con agua bendita.
 	GameState.set_flag(GameState.MALDICION_ROTA)
+	AudioManager.play_sfx("agua_bendita", 0.0)  # Se rompe la maldición
 	GameEvents.bus().message.emit(purify_message)
 	_remove_curse(true)
 
