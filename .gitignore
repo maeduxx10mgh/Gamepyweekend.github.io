@@ -34,3 +34,6 @@ web_build/
 *.zip
 Concepto de Lore 1.pdf
 Pyweekend_scripts_explained.txt
+
+# Release builds (not committed)
+release/
