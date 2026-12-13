@@ -100,6 +100,7 @@ static func save() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	if room == "" and tree != null and tree.current_scene != null:
 		room = tree.current_scene.scene_file_path
+		_room = room  # Para que "Continuar" funcione también en esta misma sesión
 	var data := {
 		"version": SAVE_VERSION,
 		"flags": _flags,
@@ -126,6 +127,12 @@ static func continue_game() -> bool:
 		return false
 	change_room(_room, _door)
 	return true
+
+
+## ¿Hay una sala guardada a la que volver? (para mostrar "Continuar" en el menú)
+static func continue_available() -> bool:
+	_ensure_loaded()
+	return _room != ""
 
 
 ## Botón "Nueva partida": borra todo el progreso y el archivo de guardado.

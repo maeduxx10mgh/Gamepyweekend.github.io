@@ -26,3 +26,11 @@ mono_crash.*.json
 
 # macOS
 .DS_Store
+_cleaner_quarantine/
+
+# Not published
+.claude/
+web_build/
+*.zip
+Concepto de Lore 1.pdf
+Pyweekend_scripts_explained.txt
