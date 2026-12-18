@@ -60,7 +60,7 @@ static func jefe() -> EnemyData:
 	e.hurt_cells = _list([Vector2i(1, 0)])
 	e.idle_fps = 2.5
 	e.sprite_scale = 0.6
-	e.max_hp = 120
+	e.max_hp = 90
 	e.attack_min = 7
 	e.attack_max = 11
 	e.charge_min = 16
